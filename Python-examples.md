@@ -13,6 +13,7 @@ import titanlib
 dataset = titanlib.Dataset([60,60,61], [10, 11, 12], [0, 100, 0], [-4, 2, 1])
 dataset.range_check([1], [3])
 print([i for i in dataset.flags[:]])
+```
 
 Run the range_check on a subset of values:
 
@@ -21,3 +22,4 @@ import titanlib
 dataset = titanlib.Dataset([60,60,61], [10, 11, 12], [0, 100, 0], [-4, 2, 1])
 dataset.range_check([1], [3], [1, 2])
 print([i for i in dataset.flags[:]])
+```
