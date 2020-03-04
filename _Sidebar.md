@@ -1,2 +1,2 @@
-* Home
-* Python examples
+* [[Home]]
+* [[Python examples]]
