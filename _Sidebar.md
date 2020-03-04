@@ -2,3 +2,5 @@
 * [[Installation]]
 * [[Basic usage]]
 * [[Python examples]]
+* [[Titan tuner]]
+  - [[Examples]]
