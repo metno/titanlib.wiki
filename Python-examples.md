@@ -1,10 +1,10 @@
-# Using the functional API
+## Using the functional API
 ```python
 import titanlib
 status, flags = titanlib.range_check([-4,2],[1],[3])
 ```
 
-# Using the object-oriented API
+## Using the object-oriented API
 
 The Dataset class stores the lats, lons, elevs, and values internally. It also stores the flags, which can be retrieved after a test has been run.
 
