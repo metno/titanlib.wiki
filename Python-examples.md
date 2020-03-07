@@ -1,3 +1,5 @@
+The function signature for python is similar to the C++ signatures, except that variables passed by reference in C++ are instead return variables.
+
 ## Using the functional API
 ```python
 import titanlib
