@@ -3,6 +3,7 @@
 * [[Basic usage]]
 * [[Object oriented usage]]
 * Description of tests
+  - [[Buddy check]]
   - [[Range check]]
   - [[Spatial consistency test]]
 * [[Python examples]]
