@@ -2,6 +2,9 @@
 * [[Installation]]
 * [[Basic usage]]
 * [[Object oriented usage]]
+* Description of tests
+  - [[Range check]]
+  - [[Spatial consistency test]]
 * [[Python examples]]
 * [[Titan tuner]]
   - [[Examples]]
