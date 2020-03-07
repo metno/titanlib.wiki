@@ -11,6 +11,10 @@ As an example, consider the buddy check:
 status = buddy_check(lats, lons, elevs, values, radius, flags)
 ```
 
+## Station metadata
+
+The three metadata vectors must be of identical size. Latitude and longitude are in decimal degrees. Use negative values for South and West values.
+
 Station metadata and observations are vectors with one value for each station. For gridded observation sets, the grid needs to be serialised into one vector first.
 
 ## Parameters
