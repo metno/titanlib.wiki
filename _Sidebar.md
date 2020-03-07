@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Installation]]
 * [[Basic usage]]
-* [[OO API]]
+* [[Object oriented usage]]
 * [[Python examples]]
 * [[Titan tuner]]
   - [[Examples]]
