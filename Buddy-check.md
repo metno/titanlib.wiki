@@ -2,7 +2,7 @@ Compares an observation against its neighbours (i.e. buddies) in a predefined sq
 
 ## Parameters
 
-The neighbourhood box is specified by **radius**, which is the half-width of the box in meters.
+The neighbourhood box is specified by `radius`, which is the half-width of the box in meters.
 
 A minimum number of observations (--n.buddy) is required to be available in the square-box and the range of elevations in the square-box must not exceed --dz.buddy metres.
 
