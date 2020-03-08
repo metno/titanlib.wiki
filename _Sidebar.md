@@ -10,4 +10,5 @@
 * [[Titanlib in R]]
 * [[Titan tuner]]
   - [[Examples]]
+* [[Development instructions]]
 * [[References]]
