@@ -3,8 +3,6 @@ checks and is suitable for use with dense observation networks, such as citizen 
 written in C++ and has bindings for python and R. The library consists of a set of functions that perform
 tests on data.
 
-Titanlib is currently under development.
-
 Functions have different signatures, but in general have the following inputs:
 
 - station data: **latitude**, **longitude**, **elevation**
