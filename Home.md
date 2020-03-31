@@ -4,3 +4,8 @@ written in C++ and has bindings for python and R. The library consists of a set 
 tests on data.
 
 ## News
+
+| Test | test |
+---------------
+| 1    | 2    |
+---------------
