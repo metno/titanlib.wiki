@@ -3,7 +3,7 @@ The function signature for python is similar to the C++ signatures, except that 
 ## Using the functional API
 ```python
 import titanlib
-status, flags = titanlib.range_check([-4,2],[1],[3])
+flags = titanlib.range_check([-4,2],[1],[3])
 ```
 
 ## Using the object-oriented API
