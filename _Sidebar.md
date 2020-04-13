@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Installation]]
+* [[Data for testing]]
 * [[Basic usage]]
 * [[Object oriented usage]]
 * Description of tests
