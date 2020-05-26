@@ -12,7 +12,7 @@ The thresholds for determining if an observation is removed is set by `pos` and 
 
 The background for the OI is computed by finding a suitable vertical profile of the observations in the outer circle.
 
-`dzmin` 
+`dzmin` sets the minimum 
 
 `num_iterations` specifies how many sweeps of all observations will be performed. Observations removed in earlier iterations will not be used in the calculations in later iterations.
 
