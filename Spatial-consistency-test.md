@@ -10,9 +10,9 @@ The test will only be performed if there are at least `num_min` observations ins
 
 The thresholds for determining if an observation is removed is set by `pos` and `neg`. `pos` sets the number of standard deviations above the expected value a given observation is allowed before being flagged. Similarly, `neg` is used for negative deviations. Different deviations for positive and negative are useful for sun-exposed temperature sensors in cold inversion conditions, where large negative deviations are more likely to be valid than positive ones.
 
-The background for the OI is computed by finding a suitable vertical profile of the observations in the outer circle.
+An adaptive horizontal decorrelation length is determined automatically, however a minimum allowed value can be set by `dhmin` [m]. The vertical decorrelation lengthscale is set by `dz` [m].
 
-`dzmin` sets the minimum 
+The background for the OI is computed by finding a suitable vertical profile of the observations in the outer circle. `dzmin` [m] sets the minimum elevation range required to compute a vertical profile.
 
 `num_iterations` specifies how many sweeps of all observations will be performed. Observations removed in earlier iterations will not be used in the calculations in later iterations.
 
