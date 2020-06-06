@@ -1,5 +1,6 @@
 The function signature for python is similar to the C++ signatures, except that variables passed by reference in C++ are instead return variables.
 
+## Output data types
 Some functions have arguments passed in as non-const references. These are intended to be output arguments, and are automatically made output arguments in python. This means that the C++ function:
 ```c++
 vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
