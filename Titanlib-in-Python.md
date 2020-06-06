@@ -3,7 +3,29 @@ The function signature for python is similar to the C++ signatures, except that 
 ## Output data types
 Some functions have arguments passed in as non-const references. These are intended to be output arguments, and are automatically made output arguments in python. This means that the C++ function:
 ```c++
-vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
+      ivec sct(const vec& lats,                                                                        
+              const vec& lons,                                                                         
+              const vec& elevs,                                                                        
+              const vec& values,                                                                       
+              int num_min,                                                                             
+              int num_max,                                                                             
+              double inner_radius,                                                                     
+              double outer_radius,                                                                     
+              int num_iterations,                                                                      
+              int num_min_prof,                                                                        
+              double dzmin,                                                                            
+              double dhmin,                                                                            
+              float dz,                                                                                
+              const vec& pos,                                                                          
+              const vec& neg,                                                                          
+              const vec& eps2,                                                                         
+              vec& sct,                                                                                
+              vec& rep);             
+```
+will return the following in python:
+
+```python
+flags, sct, rep = gridpp.sct(...)
 ```
 
 ## Using the functional API
