@@ -9,4 +9,4 @@ tests on data.
 
 Date  | News |
 :-----|:------ |
-April 9, 2020 | 
+June 15, 2020 | A [prototype version](https://github.com/metno/titanlib/releases) of titanlib v0.2.0 is available.
