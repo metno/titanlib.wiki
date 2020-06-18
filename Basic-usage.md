@@ -23,6 +23,4 @@ Parameters can either be scalars or vectors. If they are scalar, the single valu
 
 ## Return values
 
-Each function returns a status flag. A value of 0 means the test was successful. Any other code means there was an error performing the test. This usually means that the inputs are invalid, such as mismatch between sizes of arrays (e.g. different number of latitudes than longitudes), or non-sensical parameters such as anegative radius.
-
-The function also writes the flags for the test in the **flags** variable, which is passed by reference. This variable need not be resized to the correct size before calling the function, the function will do this.
+Each function returns a vector of flags, where a value of 0 means the observation passed the test and a value of 1 meaning it was flagged.
