@@ -14,5 +14,4 @@
   - [[Spatial consistency test]]
 * [[Titan tuner]]
   - [[Examples]]
-* [[Development instructions]]
 * [[References]]
