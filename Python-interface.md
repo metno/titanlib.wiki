@@ -1,16 +1,14 @@
-After installing the package, titanlib can be loaded with `import titanlib`. There are no submodules in titanlib, so all functions are accessed with `titanlib.<function>`. Read the [[header file documentation|https://tnipen.github.io/titanlib/namespacegridpp.html]] to see available functions. All functions available in the C++ library are also made available in python, with the same function signature. For example, the C++ function:
+After installing the package, titanlib can be loaded with `import titanlib`. There are no submodules in titanlib, so all functions are accessed with `titanlib.<function>`. Read the [[header file documentation|https://tnipen.github.io/titanlib/namespacetitanlib.html]] to see available functions. All functions available in the C++ library are also made available in python, with the same function signature. For example, the C++ function:
 ```c++
-vec2 neighbourhood (const vec2 &input, int radius, Statistic statistic)
+vec2 range_check(const vec &values, const vec &min, const vec& max)
 ```
 can be used in python as follows:
 
 ```python
->>> import gridpp
+>>> import titanlib
 >>> import numpy as np
->>> gridpp.neighbourhood(np.array([[1,2,3],[4,5,6],[7,8,9]]), 1, gridpp.Mean)
->>> array([3. , 3.5, 4. ],
-...       [4.5, 5. , 5.5],
-...       [6. , 6.5, 7. ]], dtype=float32)
+>>> titanlib.range_check([-20, 11, 2], [-15], [10])
+>>> array([1, 0, 1], dtype=int)
 ```
 
 ## Input data types
