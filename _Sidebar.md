@@ -4,7 +4,6 @@
 * [[Titanlib API]]
   - [[Python interface]]
   - [[R interface]]
-  - [[Basic usage]]
   - [[Object oriented usage]]
   - [[Buddy check]]
   - [[Buddy event check]]
