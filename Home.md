@@ -5,6 +5,13 @@ checks and is suitable for use with dense observation networks, such as citizen 
 written in C++ and has bindings for python and R. The library consists of a set of functions that perform
 tests on data.
 
+## Features
+
+- A wide variety of spatial checks, such as **spatial consistency test**, **buddy check**, **isolation check**.
+- Plausability tests such as **range check** and **climatology check**.
+- A graphical interface for tuning the parameters of the checks
+- Fast C++ implementation for efficient processing of large observation datasets 
+
 ## News
 
 Date  | News |
