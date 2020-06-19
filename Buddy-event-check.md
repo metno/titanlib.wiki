@@ -1,4 +1,4 @@
-Similar to buddy check, except the check is done for a particular threshold. All observations are converted to yes/no values of exceeding this threshold.
+This test is similar to the buddy check, except that observations are converted into yes/no values of exceeding a specified threshold.
 
 In addition to some of the arguments in the [[buddy check|Buddy check]], the test requires an `event_threshold`, which is the threshold that converts the observations into a yes/no event. The `threhsold` argument in this test is minimum fraction of other observations in the neighbourhood that must agree with the observation being inspected. If `event_threhsold=0.2` and `threshold=0.25`, then an observation exceeding 0.2 requires that at least 25% of the other observations within the radius also exceed 0.2. If an observation is less than 0.2, then 25% must also be below 0.2.
 
