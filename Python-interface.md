@@ -7,7 +7,7 @@ can be used in python as follows:
 ```python
 >>> import titanlib
 >>> titanlib.range_check([-20, 11, 2], [-15], [10])
->>> array([1, 0, 1], dtype=int32)
+array([1, 0, 1], dtype=int32)
 ```
 
 ## Input data types
