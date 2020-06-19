@@ -1,8 +1,4 @@
-The SCT compares each observations to what is expected given the other observations in the nearby area. If the deviation is large, the observation is removed.
-
-The SCT uses optimal interpolation (OI)to compute an expected value for each observation. The background for the OI is computed from a general vertical profile of observations in the area.
-
-## Parameters
+The SCT compares each observations to what is expected given the other observations in the nearby area. If the deviation is large, the observation is removed. The SCT uses optimal interpolation (OI) to compute an expected value for each observation. The background for the OI is computed from a general vertical profile of observations in the area.
 
 When a given observation is being processed, the `outer_radius` [m] defines which other observations will be used to determine if the observation should be flagged or not. This can be computationally expensive, if a new circle of observation is used when processing the next observation. To save time, the calculations used for one observation can be reused for all other observations within the `inner_radius` [m]. 
 
@@ -17,3 +13,23 @@ The background for the OI is computed by finding a suitable vertical profile of 
 `num_iterations` specifies how many sweeps of all observations will be performed. Observations removed in earlier iterations will not be used in the calculations in later iterations.
 
  ![Image](images/sct.png)
+
+## Example
+
+```python
+num_min = 5
+num_max = 100
+inner_radius = 50000
+outer_radius = 150000
+num_iterations = 5
+num_min_prof = 20
+min_elev_diff = 200
+min_horizontal_scale = 10000
+verical_scale = 200
+pos = np.full(len(lats), 4)
+neg = np.full(len(lats), 8)
+eps2 = np.full(len(lats), 0.5)
+flags = gridpp.sct(lats, lons, elevs, temp_obs, num_min, num_max, inner_radius, outer_radius,
+            num_iterations, num_min_prof, min_elev_diff, min_horizonal_scale, vertical_scale,
+            pos, neg, eps2)
+```
