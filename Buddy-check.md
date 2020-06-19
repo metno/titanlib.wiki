@@ -4,6 +4,8 @@ The neighbourhood box is specified by `radius`, which is the half-width of the b
 
 The observation is flagged as suspect if the (absolute value of the) difference between obs and avg normalized by the standard deviation in the square-box is greater than a predefined `threshold`.
 
+## Example
+
 ```python
 radius = np.full(len(lats), 5000)
 num_min = np.full(len(lats), 5)
@@ -12,5 +14,6 @@ max_elev_diff = 200
 elev_gradient = -0.0065
 min_std = 1
 num_iterations = 5
-gridpp.buddy_check(lats, lons, elevs, temp_obs, radius, num_min, threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
+gridpp.buddy_check(lats, lons, elevs, temp_obs, radius, num_min,
+                   threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
 ```
