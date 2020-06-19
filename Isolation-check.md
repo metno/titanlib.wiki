@@ -7,5 +7,5 @@ The isolation check flags stations that have fewer than `num_min` buddies within
 ```python
 radius = 15000
 num_min = 5
-gridpp.isolation_check(lats, lons, num_min, radius)
+flags = gridpp.isolation_check(lats, lons, num_min, radius)
 ```
