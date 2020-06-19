@@ -14,6 +14,6 @@ max_elev_diff = 200
 elev_gradient = -0.0065
 min_std = 1
 num_iterations = 5
-gridpp.buddy_check(lats, lons, elevs, temp_obs, radius, num_min,
-                   threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
+flags = gridpp.buddy_check(lats, lons, elevs, temp_obs, radius, num_min,
+            threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
 ```
