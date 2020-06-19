@@ -39,9 +39,8 @@ import netCDF4
 import numpy as np
 
 with netCDF4.Dataset('obs.nc', 'r') as file:
-    plats = file.variables['latitude'][:]
-    plons = file.variables['longitude'][:]
-    points = gridpp.Points(plats, plons)
+    lats = file.variables['latitude'][:]
+    lons = file.variables['longitude'][:]
     temp_obs = file.variables['air_temperature_2m'][:]
     precip_obs = file.variables['precipitation_amount'][:]
 ```
