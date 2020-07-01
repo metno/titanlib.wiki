@@ -7,7 +7,6 @@
   - [[Buddy check]]
   - [[Buddy event check]]
   - [[Climatology check]]
-  - [[First guess check]]
   - [[Isolation check]]
   - [[Range check]]
   - [[Spatial consistency test]]
