@@ -11,7 +11,7 @@
   - [[Isolation check]]
   - [[Range check]]
   - [[Spatial consistency test]]
-  - [[Dataset class]]
+  - [[Dataset interface]]
 * [[Titan tuner]]
   - [[Examples]]
 * [[References]]
