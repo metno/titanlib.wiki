@@ -10,6 +10,7 @@
   - [[Isolation check]]
   - [[Range check]]
   - [[Spatial consistency test]]
+  - [[Spatial consistency test resistant]]
   - [[Dataset interface]]
 * [[Titan tuner]]
   - [[Examples]]
