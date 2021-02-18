@@ -11,6 +11,7 @@
   - [[Range check]]
   - [[Spatial consistency test]]
   - [[Spatial consistency test resistant]]
+  - [[First guess test]]
   - [[Dataset interface]]
 * [[Titan tuner]]
   - [[Examples]]
