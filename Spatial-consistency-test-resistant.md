@@ -1,6 +1,13 @@
 SCT resistant is an alternative SCT which is more resistant to outliers in the observations.
 
-The algorithm is:
+For SCT resistant, we have decided to specify two ranges of values around each observed values.
+The two ranges are the range of _valid_ values and the range of _admissible_ values.
+They quantify uncertainties specifically for the application the user wants to use the SCT for.
+The situation is illustrated in the Figure []() for the cross-section drawn in Fig.
+Examples may clarify how to set those ranges. 
+For temperature, the range of valid values could be plus/minus 1 degC from the observed values. The range of admissible values could be set to plus/minus 20 degC.
+
+The main algorithm is (see the Figures as references):
 
 * The following loop is repeated several times, up to `num_iterations`, each time learning from the previous iteration and testing only those observations that are left without a decision. 
   As a measure of precaution, during the first iteration, SCT-core is used only to identify bad observations.
@@ -21,13 +28,13 @@ The algorithm is:
 SCT-core algorithm is:
 
 
-Background. Available options are:
+Background inside the outer circle. Available options are:
 
-* VerticalProfile
-* VerticalProfileTheilSen
-* MeanOuterCircle
-* MedianOuterCircle
-* External
+* VerticalProfile. Estimate the background as a function of the observation elevations as done in the paper by Frei (2014). Optimized for temperature profiles in complex terrains.
+* VerticalProfileTheilSen. Estimate the background as a function of the observation elevations with the Theil-Sen linear regression (Wilks (2019)). If compared to VerticalProfile, this option implements a method that is more resistant to outliers in the data.
+* MeanOuterCircle. The background is constant and it is set to the mean value of the observations.
+* MedianOuterCircle. The background is constant and it is set to the median value of the observations.
+* External. The background values are given by the user.
 
 
  ![Image](images/sct_scheme.jpg)
