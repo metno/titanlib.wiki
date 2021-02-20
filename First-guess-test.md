@@ -4,13 +4,13 @@ Ideally, it could be used as a pre-processing step of `sct` or `sct_resistant` t
 
 Input / Output is similar to `sct_resistant`, therefore we redirect to the corresponding wiki page ( [[Spatial-consistency-test-resistant]] ).
 There is a remarkable difference though, `fgt` allows for the specification of the _p_-vector `background_uncertainties`, which is an optional argument that can be used when the `background_elab_type` is set to "External".
-`background_uncertainties` quantifies the uncertainty of each of the background values given as input.
+`background_uncertainties` quantifies the uncertainty of each of the background values given as input (default value is 1, such that if not specified it does not have any influence in the determination of _chi_ in the FGT-core algorithm).
 As an example, suppose that the background is extracted from an numerical weather prediction ensemble of fields, then `background_values` could be the ensemble mean and `background_uncertainties` could be set to the standard deviation.
 
 The main algorithm is the same as for `sct_resistant`, except for the "core" part, where the SCT-core is replaced by FGT-core.
 FGT-core algorithm is:
 
-* collect the statistics of the variable _chi_ = abs( observation - background) / `sigma_b` considering only those values when background is within the range of admissible values.
+* collect the statistics of the variable _chi_ = abs( observation - background) / `background_uncertainty` considering only those values when background is within the range of admissible values.
 * compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
 * if at least one of the p\_test observations to test has a _z_ value that is outside the specified thresholds (`tpos` and `tneg`) THEN
     * flag the observation with the worst _z_ as bad
