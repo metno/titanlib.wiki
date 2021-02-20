@@ -1,17 +1,42 @@
-SCT resistant is an alternative SCT which is more resistant to outliers in the observations.
+`sct_resistant` is an alternative SCT which is more resistant to outliers in the observations.
+The vector with the _p_ observed values is `values` and their position vectors are given as `points` (latitude, longitude and elevation).
+The user can specify which observations to check through the _p_-vector `obs_to_check` (_i_ th element: 1, check the _i_ th observation; 0, use the  _i_ th observation without checking it).
 
-For SCT resistant, we have decided to specify two ranges of values around each observed values.
-The two ranges are the range of _valid_ values and the range of _admissible_ values.
-They quantify uncertainties specifically for the application the user wants to use the SCT for.
+Analogously to `sct`, `sct_resistant` is applied in a moving window fashion across the domain. The algorithm identifies several _centroid_ observations and around each of them an inner circle and an outer circle are defined.
+The procedure allows us to adapt the test locally and to optimize computational resources and calculation times.
+
+An important component of SCT is the specification of a background, or first-guess for each observation.
+The background values are computed taking into account all observations inside an outer circle.
+Available options are:
+
+* VerticalProfile. Estimate the background as a function of the observation elevations as done in the paper by Frei (2014). Optimized for temperature profiles in complex terrains.
+* VerticalProfileTheilSen. Estimate the background as a function of the observation elevations with the Theil-Sen linear regression (Wilks (2019)). If compared to VerticalProfile, this option implements a method that is more resistant to outliers in the data.
+* MeanOuterCircle. The background is constant and it is set to the mean value of the observations.
+* MedianOuterCircle. The background is constant and it is set to the median value of the observations.
+* External. The background values are given by the user.
+
+Returned values are: the _p_-vector of the quality flags and diagnostics for the bad observations (the z-score, see the SCT-core algorithm reported in the following).
+
+| flag | description |
+|------|-------------|
+| -999 | missing flag (observation not checked) |
+| 0  | good observation |
+| 1  | bad observation |
+| 11 | isolated observation, it is the only observation inside the inner circle |
+| 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
+
+`sct_resistant` requires the specification of two ranges of values around each observed value, namely: the range of _valid_ values (`values_minv`,`values_maxv`) and the range of _admissible_ values (`values_mina`,`values_maxa`).
+Through these two ranges, the user can quantify the acceptable and unacceptable uncertainties compatibly with her/his own application.
 The situation is illustrated in the [Figure](images/sct_crosssec.jpg) for the cross-section drawn in [Figure](images/sct_scheme.jpg).
-An Example may clarify how to set those ranges. 
-For temperature, the range of valid values could be plus/minus 1 degC from the observed values, because for each observation we accept that an independent estimate based on neighboring observations within this range is good _enough_. The range of admissible values could be set to plus/minus 20 degC, because an independent estimate outside this range would make us question the observed value.
+An Example may clarify how to set the ranges. 
+For temperature, the range of valid values could be ±1&deg;C around the observed values, because for each observation we accept that an independent estimate based on neighboring observations within this range is good _enough_. 
+The range of admissible values could be set to ±20&deg;C, because an independent estimate outside this range would make us question the observed value.
 
 The main algorithm is (see the Figures as references):
 
-* The following loop is repeated several times, up to `num_iterations`, each time learning from the previous iteration and testing only those observations that are left without a decision. 
-  As a measure of precaution, during the first iteration, SCT-core is used only to identify bad observations.
-  The iteration of the loop should end when no bad observations are flagged.
+* `num_iterations` specifies how many sweeps of all observations will be performed, each time learning from the previous iteration and testing only those observations that are left without a decision. 
+  As a measure of precaution, during the first sweep, SCT-core is allowed to flag bad observations only.
+  If no bad observations are found, then the procedure exits the loop immediately.
     * FOR all observations (i=1,...,p) DO
         * Assess if the i-th location is suitable as a centroid of the concentric outer and inner circles, having radii of `inner_radius` [m] and  `outer_radius` [m], respectively. A location is suitable as a centroid if the corresponding observation has not previously been flagged as either good or bad.
         * Select the subset of p\_out observations inside the outer circle, with p\_out greater or equal to `num_min_outer` and lesser or equal to `num_max`
@@ -37,18 +62,11 @@ SCT-core algorithm is:
 * ELSE
     * flag all observations as good ones
 
-Background inside the outer circle. Available options are:
-
-* VerticalProfile. Estimate the background as a function of the observation elevations as done in the paper by Frei (2014). Optimized for temperature profiles in complex terrains.
-* VerticalProfileTheilSen. Estimate the background as a function of the observation elevations with the Theil-Sen linear regression (Wilks (2019)). If compared to VerticalProfile, this option implements a method that is more resistant to outliers in the data.
-* MeanOuterCircle. The background is constant and it is set to the mean value of the observations.
-* MedianOuterCircle. The background is constant and it is set to the median value of the observations.
-* External. The background values are given by the user.
 
  ![Image](images/sct_scheme.jpg)
  ![Image](images/sct_crosssec.jpg)
 
-## Example
+## Example (R-code)
 
 ```R
 lats <- c(60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60)
