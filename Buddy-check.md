@@ -8,6 +8,10 @@ The observation is flagged as suspect if the (absolute value of the) difference 
 ## Example
 
 ```python
+N = 10
+lats = [60]*N
+lons = np.linspace(60, 60.001, N)
+elevs = [0]*10
 radius = np.full(len(lats), 5000)
 num_min = np.full(len(lats), 5)
 threshold = 2
@@ -15,6 +19,6 @@ max_elev_diff = 200
 elev_gradient = -0.0065
 min_std = 1
 num_iterations = 5
-flags = gridpp.buddy_check(lats, lons, elevs, temp_obs, radius, num_min,
-            threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
+points = titanlib.Points(lats, lons, elevs)
+flags = titanlib.buddy_check(points, temp_obs, radius, num_min,threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
 ```
