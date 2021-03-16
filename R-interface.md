@@ -35,7 +35,7 @@ When a function is expected to return more than one element, then they are retur
 * Bug in SWIG Version 2.0.10. When using this version to create titanlib.R, I had to manually comment out all the lines with:
   
    ```
-   ans <- new("_p_std__vectorT_int_std__allocatorT_int_t_t", ref=ans) ;
+   ans <- new("_p_std__vectorT_int_std__allocatorT_int_t_t", ref=ans)
    ```
   The issue was not present with SWIG Version 3.0.12.
 
@@ -46,6 +46,7 @@ When a function is expected to return more than one element, then they are retur
    cd titanlib
    mkdir build
    cd build
+   module load R/R-3.5.2
    module load boost/1.69.0
    module load cmake
    cmake .. -DCMAKE_INSTALL_PREFIX=/home/cristianl/.local/lib -DGSL_INCLUDE_DIR=/modules/centos7/gsl/2.5/include -DGSL_LIBRARY=/modules/centos7/gsl/2.5/lib/libgsl.so -DGSL_CBLAS_LIBRARY=/modules/centos7/gsl/2.5/lib/libgslcblas.so
