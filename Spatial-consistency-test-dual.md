@@ -9,20 +9,20 @@ The procedure allows us to adapt the test locally and to optimize computational 
 
 The observations are divided into the two classes: "yes, an event happened", or "no, an event did not happen".
 The event thresholds are observation-dependent and they are specified through `event_thresholds` and `condition`.
-`event_thresholds` can be any number, `condition` needs to be one of: Eq, Gt, Geq, Lt, Leq (equal, grater than, greater or equal to, ...).
-In each outer circle, there are two sub-networks of observations. 
-The yes-network (w1) and the no-network (w0). We assume that information is distributed in space through correlation functions, analougously to what happen for statistical interpolation with error correlation matrices.
+`event_thresholds` can be any number, `condition` needs to be one of: Eq, Gt, Geq, Lt, Leq (equal to, grater than, greater or equal to, ...).
+
+In each outer circle, there are two sub-networks of observations, the yes-network (w1) and the no-network (w0). We assume that information is distributed in space through correlation functions, analogously to what happen for statistical interpolation with error correlation matrices.
 At each observation location, the leave-one-out integral data influence (idiv) is obtained for each of the two sub-networks. The two values w1\_idiv and w0\_idiv are then obtained.
 The larger of those two values corresponds to the best guess between "yes" and "no" derived by the neighbours, which is also a guess that is independent from the actual observation.
-If there is a mismatch between the actual obtained w value and the best guess, then we have a canditate bad observation.
+If there is a mismatch between the actual obtained w value and the best guess, then we have a candidate bad observation.
 Note that when computing a best guess we assume all buddies are good ones. Then, a bad buddy may cause a good observation to be misjudged as bad. For this reason we allow for the rejection of just one bad observation at a time. We reject the one where the mismatch between actual value and best guess is the worst.
 
-To quantify the mismatches, we use the relative information content of w1\_idiv with respect to w0\_idiv (and viceversa I(0wrt1)):
+To quantify the mismatches, we use the relative information content of w1\_idiv with respect to w0\_idiv (and vice-versa I(0wrt1)):
 
   I(1wrt0) = w1\_idiv * log( w1\_idiv / w0\_idiv)
 
 (see e.g. page 12 of Tarantola's Book "Inverse problem theory" (2005).)
-which is equivalent to defining the distance between w1\_idiv and w0\_idiv not through difference but in a more complicated way.
+which is equivalent to defining the distance between w1\_idiv and w0\_idiv not through difference but in a more complicated way (see [Figure](images/sct_dual_If1wrtf2.png)).
 If no mismatches are found, then all observations are good ones.
  
 In areas of transition between "yes" and "no" regions, a good observation can be mistaken for a bad one. For this reason, the user is allowed to set `test_thresholds` for the relative information content and an observation is flagged as bad only if the relative information content I is larger than the threshold.
@@ -31,7 +31,7 @@ Note that if both w1\_idiv and w0\_idiv are small numbers (close to zero), then 
 The distance is specified with respect to the metric defined by the correlation functions.
 In this case, we consider the observation good.
 
-Returned values are: the _p_-vector of the quality flags and diagnostics for the bad observations (the z-score, see the SCT-core algorithm reported in the following).
+Returned values are: the _p_-vector of the quality flags.
 
 | flag | description |
 |------|-------------|
@@ -42,7 +42,7 @@ Returned values are: the _p_-vector of the quality flags and diagnostics for the
 | 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
 
 The situation is illustrated in the [Figure](images/test_dual_sct.png).
-Half of the domain is "yes" (blue dots) and half "no" (red dots). Then, we have placed a number of "yes" observations in the "no" region and viceversa (see the example below for the code).
+Half of the domain is "yes" (blue dots) and half "no" (red dots). Then, we have placed a number of "yes" observations in the "no" region and vice-versa (see the example below for the code).
 The test flags the observations of one type that have been placed in the "wrong" part of the domain (crosses).
 There are some exceptions (white squares), which are observations that have not been flagged as bad.
 Along the border between the blue and the red regions is where the test is more likely to fail.
@@ -55,13 +55,6 @@ The thick line is the curve of the relative information content of f1 with respe
 
 when f1=0.9. Note that I<0 for f2\>f1.
 The thin line is f1-f2.
-
-
- ![Image](images/test_dual_sct.png)
-
-
-
- ![Image](images/sct_dual_If1wrtf2.png)
 
 ## Example (R-code)
 
@@ -181,3 +174,9 @@ pofa <- b/(b+d)
 print( paste("a(bad) b c d", a,"(",length(which( true_flags == 1)),")", b, c, d, a+b+c+d))
 print( paste("acc pod pofa ets", round(acc,2), round(pod,2), round(pofa,2), round(ets,2)))
 ```
+
+ ![Image](images/test_dual_sct.png)
+
+
+
+ ![Image](images/sct_dual_If1wrtf2.png)
