@@ -1,3 +1,9 @@
+## API reference
+
+The specifications of the functions in titanlib can be found at https://metno.github.io/titanlib/.
+
+## Overview
+
 Functions have different signatures, but in general have the following inputs:
 
 - station data: **latitude**, **longitude**, **elevation**
