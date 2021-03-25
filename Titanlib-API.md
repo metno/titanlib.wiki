@@ -14,7 +14,8 @@ Functions have different signatures, but in general have the following inputs:
 As an example, consider the buddy check:
 
 ```
-status = buddy_check(lats, lons, elevs, values, radius, flags)
+points = points(lats, lons, elevs)
+status = buddy_check(points, values, radius, flags)
 ```
 
 ## Station metadata
