@@ -22,9 +22,9 @@ status = isolation_check(points, num_min, radius)
 
 ## Station metadata
 
-The three metadata vectors must be of identical size. Latitude and longitude are in decimal degrees. Use negative values for South and West values.
+Station metadata is encapulated in a `Points` object. Pass in equally sized vectors with latitude, longitude, and elevation to initialize the object. Latitude and longitude are in decimal degrees, and use negative values for South and West values. Elevations are in meters.
 
-Station metadata and observations are vectors with one value for each station. For gridded observation sets, the grid needs to be serialised into one vector first.
+For gridded observation sets, the grid needs to be serialised into a vector of points.
 
 ## Parameters
 
