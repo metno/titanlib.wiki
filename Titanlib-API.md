@@ -26,6 +26,10 @@ Station metadata is encapulated in a `Points` object. Pass in equally sized vect
 
 For gridded observation sets, the grid needs to be serialised into a vector of points.
 
+## Observation values
+
+Observations are represented by a vector of the same size as the lat/lon/elevation inputs in the points object.
+
 ## Parameters
 
 Parameters can either be scalars or vectors. If they are scalar, the single value is valid for all observations. If the parameter is a vector, then it can either be of length (in which case the value is broadcast to all observations) or of the same length as the observations. In the latter case the parameters can vary from station to station. This is common if the set of observations come from different data sources with different characteristics.
