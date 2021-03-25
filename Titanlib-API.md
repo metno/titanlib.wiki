@@ -9,15 +9,13 @@ Functions have different signatures, but in general have the following inputs:
 - station data: **latitude**, **longitude**, **elevation**
 - observations: **values**
 - parameters for test: e.g. **radius**, **threshold**
-- outputs: **status**, **flags**
+- outputs: **flags**
 
 As an example, consider the isolation check:
 
 ```
 points = Points(lats, lons, elevs)
-num_min = 5
-radius = 15000
-status = isolation_check(points, num_min, radius)
+flags = buddy_check(points, observations, [parameters])
 ```
 
 ## Station metadata
