@@ -1,6 +1,6 @@
 ## API reference
 
-The specifications of the functions in titanlib can be found at https://metno.github.io/titanlib/.
+The specifications of the titanlib functions in C++ can be found at https://metno.github.io/titanlib/.
 
 ## Overview
 
