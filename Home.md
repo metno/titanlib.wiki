@@ -9,7 +9,6 @@ tests on data.
 
 - A wide variety of spatial checks, such as **spatial consistency test**, **buddy check**, **isolation check**.
 - Plausibility tests such as **range check** and **climatology check**.
-- A graphical interface for tuning the parameters of the checks
 - Fast C++ implementation for efficient processing of large observation datasets 
 
 ## News
