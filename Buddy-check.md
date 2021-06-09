@@ -10,19 +10,14 @@ The lower limit of the standard deviation is set at `min_std`.
 ## Python examples
 
 ```python
-N = 10
-lats = [60]*N
-lons = np.linspace(60, 60.001, N)
-elevs = [0]*10
-temp_obs = [0, 0, 0, 0, 0, 0, 0, 0, 0.1, 1]
-radius = np.full(len(lats), 5000)
-num_min = np.full(len(lats), 5)
+radius = np.full(points.size(), 5000)
+num_min = np.full(points.size(), 5)
 threshold = 2
 max_elev_diff = 200
 elev_gradient = -0.0065
 min_std = 1
 num_iterations = 5
-points = titanlib.Points(lats, lons, elevs)
+
 flags = titanlib.buddy_check(points, temp_obs, radius, num_min,threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
 ```
 
