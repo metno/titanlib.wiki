@@ -5,8 +5,8 @@ In addition to some of the arguments in the [[buddy check|Buddy check]], the tes
 ## Example
 
 ```python
-radius = np.full(len(lats), 5000)
-num_min = np.full(len(lats), 5)
+radius = np.full(points.size(), 5000)
+num_min = np.full(points.size(), 5)
 event_threshold = 0.2
 threshold = 0.25
 max_elev_diff = 0
