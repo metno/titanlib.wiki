@@ -1,4 +1,4 @@
-Titanlib is a library of quality control functions. The library is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. The examples on this wiki use the python interface.
+Titanlib is a library of quality control functions. The library is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. The examples shown on this wiki use the python and R interfaces.
 
 ## API reference
 
