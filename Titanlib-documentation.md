@@ -1,0 +1,41 @@
+Titanlib is a library of quality control functions. The library is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. The examples on this wiki use the python interface.
+
+## API reference
+
+The **documentation** for the functions in the API is found at [[https://metno.github.io/titanlib/|https://metno.github.io/titanlib/]]. This wiki describes the features of the latest released version of titanlib, however the API reference contains lists of functions for all versions of the API.
+
+## General concepts
+
+Titanlib functions have different signatures, but in general have the following components:
+
+- station metadata
+- observations
+- parameters for test
+- outputs
+
+As an example, consider the isolation check:
+
+```
+points = Points(lats, lons, elevs)
+flags = buddy_check(points, observations, radius)
+```
+
+where `lats`, `lons`, `elevs` are vectors that represent the stations coordinates, `observations` a vector of observations, `radius` is a parameter required by the test, and `flags` is the output flags of the test.
+
+### Station metadata
+
+Station metadata is encapulated in a `Points` object. Pass in equally sized vectors with latitude, longitude, and elevation to initialize the object. Latitude and longitude are in decimal degrees, and use negative values for South and West values. Elevations are in meters.
+
+For gridded observation sets, the grid needs to be serialised into a vector of points.
+
+### Observation values
+
+Observations are represented by a vector of the same size as the lat/lon/elevation inputs in the points object.
+
+### Parameters
+
+Parameters can either be scalars or vectors. If they are scalar, the single value is valid for all observations. If the parameter is a vector, then it can either be of length (in which case the value is broadcast to all observations) or of the same length as the observations. In the latter case the parameters can vary from station to station. This is common if the set of observations come from different data sources with different characteristics.
+
+### Return values
+
+Each function returns a vector of flags, where a value of 0 means the observation passed the test and a value of 1 meaning it was flagged. The size of the output is the same as the number of stations in the input.

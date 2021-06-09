@@ -1,7 +1,7 @@
 * [[Introduction|Home]]
 * [[Installation]]
 * [[Data for testing]]
-* [[Titanlib API]]
+* [[Titanlib documentation]]
   - [[Python interface]]
   - [[R interface]]
   - [[Buddy check]]

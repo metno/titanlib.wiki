@@ -1,4 +1,4 @@
-Compares an observation against its neighbours (i.e. buddies) in a predefined square-box. 
+Compares an observation against its neighbours (i.e. buddies) within a predefined radius.
 
 The neighbourhood is specified by `radius` [m], which is the radius of a circle around the observation to be checked. A minimum number of observations (`num_min`) is required to be available inside the circle and the range of elevations in the circle must not exceed `max_elev_diff` metres . The number of iterations is set by `num_iterations`. The buddy check compares the value of the centroid observation against the averaged value in the circle. In the case of temperature, elevation differences should be taken into account because all observations are reported to the elevation of the centroid observation before averaging. A linear vertical rate of change of temperature can be set by `elev_gradient`. A recommended value is `elev_gradient=-0.0065` &deg;C/m (as defined in the ICAO international standard atmosphere).
 if `max_elev_diff` is negative then don't check elevation difference and do not correct the observed values.
