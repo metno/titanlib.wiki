@@ -11,6 +11,10 @@ tests on data.
 - Plausibility tests such as **range check** and **climatology check**.
 - Fast C++ implementation for efficient processing of large observation datasets 
 
+## API reference
+
+The reference for available functions in the gridpp API is found [[here|https://metno.github.io/gridpp/]].
+
 ## News
 
 Date  | News |
