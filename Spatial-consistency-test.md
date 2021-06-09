@@ -26,10 +26,10 @@ num_min_prof = 20
 min_elev_diff = 200
 min_horizontal_scale = 10000
 verical_scale = 200
-pos = np.full(len(lats), 4)
-neg = np.full(len(lats), 8)
-eps2 = np.full(len(lats), 0.5)
-flags = gridpp.sct(lats, lons, elevs, temp_obs, num_min, num_max, inner_radius, outer_radius,
+pos = np.full(points.size(), 4)
+neg = np.full(points.size(), 8)
+eps2 = np.full(points.size(), 0.5)
+flags = gridpp.sct(points, temp_obs, num_min, num_max, inner_radius, outer_radius,
             num_iterations, num_min_prof, min_elev_diff, min_horizonal_scale, vertical_scale,
             pos, neg, eps2)
 ```
