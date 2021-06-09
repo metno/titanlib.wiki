@@ -7,7 +7,7 @@ In the case of temperature, elevation differences should be taken into account b
 The observation is flagged as suspect if the (absolute value of the) difference between obs and avg normalized by the standard deviation in the circle is greater than a predefined `threshold`.
 The lower limit of the standard deviation is set at `min_std`.
 
-## Examples
+## Python examples
 
 ```python
 N = 10
@@ -25,6 +25,8 @@ num_iterations = 5
 points = titanlib.Points(lats, lons, elevs)
 flags = titanlib.buddy_check(points, temp_obs, radius, num_min,threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
 ```
+
+## R examples
 
 ```R
 # copy-and-paste from buddy_check_test.r
