@@ -13,7 +13,7 @@ tests on data.
 
 ## API reference
 
-The reference for available functions in the gridpp API is found [[here|https://metno.github.io/gridpp/]].
+The reference for available functions in the titanlib API is found [[here|https://metno.github.io/titanlib/]].
 
 ## News
 
