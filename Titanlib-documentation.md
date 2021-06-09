@@ -2,7 +2,7 @@ Titanlib is a library of quality control functions. The library is written in C+
 
 ## API reference
 
-The **documentation** for the functions in the API is found at [[https://metno.github.io/titanlib/|https://metno.github.io/titanlib/]]. This wiki describes the features of the latest released version of titanlib, however the API reference contains lists of functions for all versions of the API.
+The listing of all functions in the API is found at [[https://metno.github.io/titanlib/|https://metno.github.io/titanlib/]]. This wiki describes the features of the latest released version of titanlib, however the API reference contains lists of functions for all versions of the API.
 
 ## General concepts
 
