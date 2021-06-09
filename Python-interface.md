@@ -41,6 +41,7 @@ import numpy as np
 with netCDF4.Dataset('obs.nc', 'r') as file:
     lats = file.variables['latitude'][:, 0]
     lons = file.variables['longitude'][:, 0]
+    points = titanlib.Points(lats, lons)
     temp_obs = file.variables['air_temperature_2m'][:]
     precip_obs = file.variables['precipitation_amount'][:]
 ```
