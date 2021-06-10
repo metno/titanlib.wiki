@@ -19,5 +19,6 @@ The reference for available functions in the titanlib API is found [[here|https:
 
 Date  | News |
 :-----|:------ |
-June 9, 2021 | A [prototype version](https://github.com/metno/titanlib/releases) of titanlib v0.3.0 is available.
-June 15, 2020 | A [prototype version](https://github.com/metno/titanlib/releases) of titanlib v0.2.0 is available.
+June 10, 2021 | Version 0.3.1 released
+March 27, 2021 | Version 0.3.0 released
+June 15, 2020 | Version 0.2.0 released
