@@ -16,4 +16,5 @@
   - [[Dataset interface]]
 * [[Titan tuner]]
   - [[Examples]]
+* [[Developer notes]]
 * [[References]]
