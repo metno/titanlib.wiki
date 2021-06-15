@@ -7,5 +7,7 @@ To build the python package, you should just need to run "make install-python-us
 _titanlib.so together with titanlib.py is a fully functioning python package that gets installed into your python environment (probably ~/.local/lib/python*/site-packages/ if on linux)
 
 ## Segmentation fault after adding a new function
-Importing the titanlib package in python can sometimes give a segmentation fault. This typically happens if there is a function declaration in titanlib.h that is not defined in any of the .cpp files. If you have added a new .cpp file, then you usually have to rerun cmake so that the makefile knows of its existence. Another possibility is that the new function declaration in titanlib.h doesn't match exactly the definition in a .cpp file (e.g. the input arguments differ). To find undefined functions, I often use something like
+Importing the titanlib package in python can sometimes give a segmentation fault. This typically happens if there is a function declaration in titanlib.h that is not defined in any of the .cpp files. Two common reasons are:
+1) After added a new .cpp file, cmake must be rerun so that the makefile knows of its existence.
+2) The new function declaration in titanlib.h doesn't match exactly the definition in a .cpp file (e.g. the input arguments differ). To find undefined functions, use something like
 ```nm build/extras/SWIG/python/_titanlib.so | c++filt | grep " U " | grep "titanlib"```
