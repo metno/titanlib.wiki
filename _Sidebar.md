@@ -15,6 +15,5 @@
   - [[Spatial consistency test dual]]
   - [[Dataset interface]]
 * [[Titan tuner]]
-  - [[Examples]]
 * [[Developer notes]]
 * [[References]]
