@@ -1,0 +1,1 @@
+Functions in titanlib often have many parameters that must be tuned to your specific application. The titantuner (https://github.com/metno/titantuner) simplifies this process and makes it easy to see the effect that each option has on the flags returned by the functions.
