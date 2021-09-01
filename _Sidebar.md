@@ -13,6 +13,7 @@
   - [[Spatial consistency test]]
   - [[Spatial consistency test resistant]]
   - [[Spatial consistency test dual]]
+  - [[Lag reduction filter]]
   - [[Dataset interface]]
 * [[Titan tuner]]
 * [[Developer notes]]
