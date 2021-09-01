@@ -17,3 +17,4 @@ mpl.plot(times, corrected_values, label="Corrected measurements")
 mpl.legend()                                                                                         
 mpl.show()
 ```
+![Image](images/lrf.png)
