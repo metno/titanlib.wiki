@@ -17,4 +17,6 @@ mpl.plot(times, corrected_values, label="Corrected measurements")
 mpl.legend()                                                                                         
 mpl.show()
 ```
+
+The values of `a`, `b`, `k1`, and `k2` should be tuned for the characteristics of the sensor. For Netatmo measurements, the above values work reasonably well, but this has not been studied in details.
 ![Image](images/lrf.png)
