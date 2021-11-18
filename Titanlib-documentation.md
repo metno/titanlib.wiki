@@ -24,7 +24,8 @@ where `lats`, `lons`, `elevs` are vectors that represent the stations coordinate
 
 ### Station metadata
 
-Station metadata is encapulated in a `Points` object. Pass in equally sized vectors with latitude, longitude, and elevation to initialize the object. Latitude and longitude are in decimal degrees, and use negative values for South and West values. Elevations are in meters.
+Titanlib uses a `Points` object to encapsulate the information of the geographical positions of the observations. The object is created by passing in equally sized 1D-vectors with latitude, longitude, and elevation. Latitude and longitude are in decimal degrees, and use negative values for South and West values. Elevations are in meters. Here is an example:
+
 
 For gridded observation sets, the grid needs to be serialised into a vector of points.
 
