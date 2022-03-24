@@ -11,7 +11,10 @@ The main algorithm is the same as for `sct_resistant`, except for the "core" par
 FGT-core algorithm is:
 
 * collect the statistics of the variable _chi_ = abs( observation - background) / `background_uncertainty` considering only those values when background is within the range of admissible values.
-* compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
+* if the user chooses a basic version of the test (i.e. `basic` is set to true) THEN
+    * _z_ = _chi_
+* ELSE
+    * compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
 * if at least one of the p\_test observations to test has a _z_ value that is outside the specified thresholds (`tpos` and `tneg`) THEN
     * flag the observation with the worst _z_ as bad
 * ELSE
