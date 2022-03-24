@@ -1,11 +1,13 @@
-`sct_resistant` is an alternative SCT which is more resistant to outliers in the observations.
+`sct_resistant` is an alternative spatial consistency test (SCT) which is more resistant to outliers in the observations than `sct`.
+The drawback is that `sct_resistant` is usually much slower than `sct`.
+
 The vector with the _p_ observed values is `values` and their position vectors are given as `points` (latitude, longitude and elevation).
 The user can specify which observations to check through the _p_-vector `obs_to_check` (_i_ th element: 1, check the _i_ th observation; 0, use the  _i_ th observation without checking it).
 
-Analogously to `sct`, `sct_resistant` is applied in a moving window fashion across the domain. The algorithm identifies several _centroid_ observations and around each of them an inner circle and an outer circle are defined.
-The procedure allows us to adapt the test locally and to optimize computational resources and calculation times.
+Analogously to `sct`, `sct_resistant` is applied in a moving window fashion across the domain. The algorithm identifies several _centroid_ observations and around each of them inner circles and outer circles are defined.
+The procedure allows for a local adaptation of the SCT, since most of the parameters are location-dependent.
 
-An important component of SCT is the specification of a background, or first-guess for each observation.
+An important SCT component is the specification of a background, or first-guess for each observation.
 The background values are computed taking into account all observations inside an outer circle.
 Available options are:
 
@@ -26,11 +28,14 @@ Returned values are: the _p_-vector of the quality flags and diagnostics for the
 | 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
 
 `sct_resistant` requires the specification of two ranges of values around each observed value, namely: the range of _valid_ values (`values_minv`,`values_maxv`) and the range of _admissible_ values (`values_mina`,`values_maxa`).
-Through these two ranges, the user can quantify the acceptable and unacceptable uncertainties compatibly with her/his own application.
+Given an observation to be tested, the user is asked to quantify the minimum (_valid_ range) and maximum (_admissible_ range) uncertainty levels associated with an independent estimate of that observation. In this way, when in a predefined region the deviations between observations and independent estimates are within the range of _valid_ values, then we can directly judge all observations as good. On the other hand, when an observation deviates by more than the range of _admissible_ values from its independent estimate, then this would make us question the observed value.
 The situation is illustrated in the [Figure](images/sct_crosssec.jpg) for the cross-section drawn in [Figure](images/sct_scheme.jpg).
 An Example may clarify how to set the ranges. 
 For temperature, the range of valid values could be ±1&deg;C around the observed values, because for each observation we accept that an independent estimate based on neighboring observations within this range is good _enough_. 
-The range of admissible values could be set to ±20&deg;C, because an independent estimate outside this range would make us question the observed value.
+The range of admissible values could be set to ±20&deg;C, because an independent estimate outside this range would make the observations possibly a bad one.
+
+Algorithm
+---------
 
 The main algorithm is (see the Figures as references):
 
@@ -56,7 +61,10 @@ SCT-core algorithm is:
 * FOR all p\_in observations (_i_ is the index over observations in the inner circle) DO
     * compute the i-th analysis and leave-one-out cross-validation (cv-) analysis using OI, which in turns uses the correlations obtained above
 * collect the statistics of the variable _chi_ = square.root( (observation - analysis) * (observation - cv-analysis)) considering only those values when cv-analysis is within the range of admissible values.
-* compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
+* if the user chooses a basic version of the test (i.e. `basic` is set to true) THEN
+    * _z_ = _chi_
+* ELSE
+    * compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
 * if at least one of the p\_test observations to test has a _z_ value that is outside the specified thresholds (`tpos` and `tneg`) THEN
     * flag the observation with the worst _z_ as bad
 * ELSE
@@ -96,6 +104,11 @@ values_maxa = values + 20
 values_minv = values - 1
 values_maxv = values + 1
 debug = T
+basic = T
 points = Points(lats, lons, elevs)
-res <- sct_resistant(points, values, obs_to_check, background_values, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, min_horizontal_scale, max_horizontal_scale, kth_closest_obs_horizontal_scale, vertical_scale, values_mina, values_maxa, values_minv, values_maxv, eps2, tpos, tneg, debug)
+res <- sct_resistant(points, values, obs_to_check, background_values, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, min_horizontal_scale, max_horizontal_scale, kth_closest_obs_horizontal_scale, vertical_scale, values_mina, values_maxa, values_minv, values_maxv, eps2, tpos, tneg, debug, basic)
+# flags
+print( res[[1]])
+# scores
+print( res[[2]])
 ```
