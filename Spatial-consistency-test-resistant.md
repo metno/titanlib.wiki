@@ -66,7 +66,7 @@ SCT-core algorithm is:
 * ELSE
     * compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
 * if at least one of the p\_test observations to test has a _z_ value that is outside the specified thresholds (`tpos` and `tneg`) THEN
-    * flag the observation with the worst _z_ as bad
+    * flag the observation with the worst _z_ as bad (NOTE: this is the score returned by `sct_resistant`)
 * ELSE
     * flag all observations as good ones
 
