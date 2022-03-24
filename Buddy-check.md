@@ -6,6 +6,8 @@ The buddy check flags observations if the (absolute value of the) difference bet
 
 In the case of temperature, elevation differences should be taken into account because all observations are reported to the elevation of the centroid observation before averaging. A linear vertical rate of change of temperature can be set by `elev_gradient`. A recommended value is `elev_gradient=-0.0065` &deg;C/m (as defined in the ICAO international standard atmosphere). If `max_elev_diff` is negative then don't check elevation difference and do not correct the observed values.
 
+It is possible to specify an optional vector `obs_to_check` to specify whether an observation should be checked. The length of `obs_to_check` must be the same as the vector with the values to check. The buddy check is performed on for values where the corresponding `obs_to_check` element is set to 1.
+
 ## Python examples
 
 ```python
