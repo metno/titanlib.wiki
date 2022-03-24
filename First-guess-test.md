@@ -1,4 +1,4 @@
-`fgt` implements a simplified SCT, which does not require optimal interpolation (OI) or matrix inversions, therefore it runs faster than OI-based SCTs.
+`fgt` implements a simplified spatial consistency test (SCT), which does not require optimal interpolation (OI) or matrix inversions, therefore it runs faster than OI-based SCTs.
 The FGT algorithms are similar to those of `sct_resistant`, except that `fgt` compares observations and background values, without refining the background estimate trough the further OI step of spatial analysis.
 Ideally, it could be used as a pre-processing step of `sct` or `sct_resistant` to remove those observations that are more likely to be bad and speed up the quality control chain.
 
