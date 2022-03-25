@@ -35,9 +35,9 @@ For example, when I(YwrtN) is equal to 0.1, we say that it is 10\% more likely a
 Negative values of I(YwrtN) happens when idiv(No) is larger than idiv(Yes) and in this case there is no point in asking how much more likely it is a Yes-event compared to a No-event, since we assume a No-event is in fact more likely.
 In addition, when I(YwrtN) is large than 1, then the deviation between idiv(Yes) and idiv(No) is big enough to say that we expect the occurrence of a Yes-event. 
 
-The figures [Figure I(YwrtN)](images/z1wrt0.png.png) and [Figure I(NwrtY)](images/z0wrt1.png.png) show the two functions I(YwrtN) and I(NwrtY), respectively.
+The figures [Figure I(YwrtN)](images/z1wrt0.png) and [Figure I(NwrtY)](images/z0wrt1.png) show the two functions I(YwrtN) and I(NwrtY), respectively.
 The shaded colors indicate the value of the relative information content given a pair of values (idiv(Yes), idiv(No)), while the dashed lines are isolines for the differences I(YwrtN)-I(NwrtY) and they are shwon only for the part where the relative information content is positive.
-Consider [Figure I(YwrtN)](images/z1wrt0.png.png), the likelihood of occurrence of a Yes-event with respect to a No-event is not simply proportional to the difference idiv(Yes)-idiv(No), instead it depends on the specific idiv(Yes) value. For small idiv(Yes), smaller deviations idiv(Yes)-idiv(No) are more significant than when idiv(Yes) is closer to 1, as it an be seen from the divergence between the dashed lines and the color shaded areas.
+Consider [Figure I(YwrtN)](images/z1wrt0.png), the likelihood of occurrence of a Yes-event with respect to a No-event is not simply proportional to the difference idiv(Yes)-idiv(No), instead it depends on the specific idiv(Yes) value. For small idiv(Yes), smaller deviations idiv(Yes)-idiv(No) are more significant than when idiv(Yes) is closer to 1, as it an be seen from the divergence between the dashed lines and the color shaded areas.
 
 The decision on the quality of an observation is made as follows, an observation is flagged as a candidate bad if:
 
@@ -195,10 +195,10 @@ print( paste("acc pod pofa ets", round(acc,2), round(pod,2), round(pofa,2), roun
 ```
 
 
- ![Image](images/z1wrt0.png.png)
+ ![Image](images/z1wrt0.png)
 
 
- ![Image](images/z0wrt1.png.png)
+ ![Image](images/z0wrt1.png)
 
 
  ![Image](images/test_dual_sct.png)
