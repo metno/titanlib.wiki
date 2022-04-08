@@ -7,11 +7,14 @@ As for `sct` and `sct_resistant`, `sct_dual` also is applied in a moving window 
 The algorithm identifies several _centroid_ observations and around each of them an inner circle and an outer circle are defined.
 The procedure allows us to adapt the test locally and to optimize computational resources and calculation times.
 
+An outer circle must include at least `num_min_outer` observations and only the `num_max_outer` observations closer to the centroid are considered.
+
 Each observation can belong to only one of these two classes: "Yes-event: yes, the event happened", or "No-event: no, the event did not happen".
 The event thresholds are observation(e.g. location)-dependent and they are specified through `event_thresholds` and `condition`.
 `event_thresholds` can be any number, `condition` needs to be one of: Eq, Gt, Geq, Lt, Leq (equal to, grater than, greater or equal to, ...).
 
-Consider an outer circle around an arbitrary centroid, the event definition splits the observations into two sub-networks, the yes-network and the no-network. We assume that information is distributed in space through correlation functions, as in statistical interpolation with error correlation matrices.
+Consider an outer circle around an arbitrary centroid, the event definition splits the observations into two sub-networks, the yes-network and the no-network. We assume that information is distributed in space through correlation functions, as in statistical interpolation with error correlation matrices. The correlation between a pair of points depends on their radial and vertical distances, which are then scaled with respect to two characteristic length scales. The one for the vertical distances is defined by the user `vertical_scale`, while the characteristic length scale in the horizontal is estimated as the average distance between the `kth_closest_obs_horizontal_scale` observations in the outer circle (the user can constrain the range of plausible values with `min_horizontal_scale` and `max_horizontal_scale`).
+
 At each observation location, `sct_dual` first answers the question: given the buddy neighbors, is it more likely that the event will happen here or not? Then, the answer is compared with the actual occurrence of the event at that location and a decision is made.
 
 Consider an arbitrary observation location. The part that needs a guess on the event occurrence based on the buddies is obtained through the calculation of leave-one-out (or leave-that-observation-out) integral data influence (idiv, see Uboldi 2008). The two sub-networks are considered separately, such that two idiv values are obtained at the observation location. The idiv relative to the yes-network is the value idiv(Yes), which quantifies with an index between 0 and 1 the integral influence of the yes-network at that location (0=no influence at all; 1=very much influenced by the yes-network). The idiv relative to the no-network is idiv(No). The concept of integral influence is related to the sensitivity at the observation location with respect to variations that occur anywhere on the network. 
@@ -45,7 +48,8 @@ The decision on the quality of an observation is made as follows, an observation
 * i) The observations is a No-event and ii) the buddies decide that at that location a Yes-event is at least `test_thresholds`\% more likely to happen than a No-event, i.e. I(YwrtN) is larger than a predetermined `test_thresholds`
 
 Among all candidate bad observations in an inner circle, only the one with the worst score is flagged as bad. 
-The observation is directly flagged as good only if all observations in the inner circle are good ones.
+If all observations within the inner circle are good ones, then those observations are directly flagged as good ones.
+All observations in the outer circle are also flagged as good ones when all of them belong to the same class (i.e. all "Yes", or all "No").
 
 The overall algorithm used to avoid unnecessary rejections is not repeated here, since it is similar to that of `sct_resistant`.
 
