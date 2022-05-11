@@ -39,6 +39,7 @@ ou = Unit of the observation
 
 | Parameter   | Type | Unit | Description |
 | ----------- | ---- | ---- | ----------- |
+| flags | ivec |  | Quality control flag (0=OK, 1=bad) |
 | prob_gross_error | vec |  | Probability of gross error for each observation |
 | rep | vec |  | Coefficient of representativity |
 
