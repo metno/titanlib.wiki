@@ -15,3 +15,10 @@ ou = Unit of the observation
 | Parameter   | Type | Unit | Description |
 | ----------- | ---- | ---- | ----------- |
 | flags	| ivec  |  | vector of return flags |
+
+## Examples
+
+```R
+# R code
+flags <- range_check( precip_obs, 0, 1)
+```
