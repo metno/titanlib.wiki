@@ -10,6 +10,7 @@
     - [[Climatology range check]]
     - [[First guess test]]
     - [[Isolation check]]
+    - [[Metadata check]]
     - [[Range check]]
     - [[Spatial consistency test]]
     - [[Spatial consistency test resistant]]
