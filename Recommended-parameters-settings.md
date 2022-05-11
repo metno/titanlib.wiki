@@ -18,5 +18,13 @@ Titantuner also presents a GUI for manually tuning parameters. Users can manipul
 
 ### Temperature
 
+MET Norway is using the following sequence of tests:
+
+|    | Test | Settings |
+| ----------- | ---- | ---- |
+| 1 | range_check | min=-50, max=50 |
+| 2 | buddy_check | radius=5000 |
+| 3 | sct | radius=10000 |
+
 ### Tests
 
