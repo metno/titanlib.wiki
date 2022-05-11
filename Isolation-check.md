@@ -11,6 +11,7 @@ The isolation check flags stations that have fewer than `num_min` buddies within
 | radius | float / vec | m | search radius |
 | vertical_radius | float / vec | m | Vertical search radius |
 
+There are two versions of the isolation check, one where all the inputs are scalar (i.e. int and float) or where the inputs are vectors.
 ## Returned parameters
 
 | Parameter   | Type | Unit | Description |
