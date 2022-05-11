@@ -63,4 +63,14 @@ To get ready for the examples in the next sections, run the code below to set up
    dyn.load( file.path( titanlib_path, 
                         paste("swig/R/titanlib", .Platform$dynlib.ext, sep="")))
    source(   file.path( titanlib_path,"swig/R/titanlib.R"))
+   library(ncdf4)
+   nc <- nc_open("obs.nc")
+   for (i in 1:nc$nvars) {
+     if ( nc$var[[i]]$name == "latitude") lats <- ncvar_get( nc, nc$var[[i]])
+     if ( nc$var[[i]]$name == "longitude") lons <- ncvar_get( nc, nc$var[[i]])
+     if ( nc$var[[i]]$name == "altitude") zs <- ncvar_get( nc, nc$var[[i]])
+     if ( nc$var[[i]]$name == "air_temperature_2m") temp_obs <- ncvar_get( nc, nc$var[[i]])
+     if ( nc$var[[i]]$name == "precipitation_amount") precip_obs <- ncvar_get( nc, nc$var[[i]])
+   }
+   nc_close(nc)
    ```
