@@ -17,7 +17,7 @@
   - Methods:
     - [[Lag reduction filter]]
   - Tuning parameters:
-    - Recommended settings
+    - [[Recommended settings]]
     - [[Titan tuner]]
 * [[Developer notes]]
 * [[References]]
