@@ -102,7 +102,13 @@ values_maxv <- precip_obs + 1
 debug <- T
 basic <- T
 points <- Points(lats, lons, elevs)
-res <- sct_resistant( points, precip_obs, obs_to_check, background_values, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, min_horizontal_scale, max_horizontal_scale, kth_closest_obs_horizontal_scale, vertical_scale, values_mina, values_maxa, values_minv, values_maxv, eps2, tpos, tneg, debug, basic)
+res <- sct_resistant( points, precip_obs, obs_to_check, background_values, 
+                      background_elab_type, num_min_outer, num_max_outer, 
+                      inner_radius, outer_radius, num_iterations, num_min_prof, 
+                      min_elev_diff, min_horizontal_scale, max_horizontal_scale, 
+                      kth_closest_obs_horizontal_scale, vertical_scale, 
+                      values_mina, values_maxa, values_minv, values_maxv, 
+                      eps2, tpos, tneg, debug, basic)
 # flags
 print( res[[1]])
 # scores
