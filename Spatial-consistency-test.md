@@ -14,6 +14,24 @@ The background for the OI is computed by finding a suitable vertical profile of 
 
  ![Image](images/sct.png)
 
+## parameters
+
+| Parameter   | Type | Description |
+| ----------- | ---- | ----------- |
+| num_min_prof | int | 	Minimum number of observations to compute vertical profile |
+| inner_radius | float | Radius for flagging [m] |
+| outer_radius | float | Radius for computing OI and background [m] |
+| min_elev_diff	| float  | Minimum elevation difference to compute vertical profile [m] |
+| min_horizontal_scale | float | Minimum horizontal decorrelation length [m] |
+| vertical_scale | float | Vertical decorrelation length [m] |
+| pos | vec | Positive deviation allowed |
+| neg | vec | Negative deviation allowed |
+| eps2	| vec |  |
+| prob_gross_error | vec | Probability of gross error for each observation |
+| rep | vec | Coefficient of representativity |
+| obs_to_check | ivec | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
+
+
 ## Example
 
 ```python
