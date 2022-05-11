@@ -26,6 +26,6 @@ threshold <- 0.25
 max_elev_diff <- 0
 elev_gradient <- 0
 num_iterations <- 5
-flags <- buddy_event_check(points, precip_obs, radius, num_min,
-            event_threshold, threshold, max_elev_diff, elev_gradient, num_iterations)
+flags <- buddy_event_check( points, precip_obs, radius, num_min, event_threshold, 
+                            threshold, max_elev_diff, elev_gradient, num_iterations)
 ```
