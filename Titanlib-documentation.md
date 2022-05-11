@@ -1,6 +1,6 @@
 Titanlib is a library of quality control functions. The library is written in C++, but automatic wrappers for python and R are created using [[SWIG|http://www.swig.org/]]. The examples shown on this wiki use the python and R interfaces.
 
-Titanlib consists of a collection of quality control functions that can be applied to observations. The listing of these functions can be found in the (API reference)[https://metno.github.io/titanlib/|https://metno.github.io/titanlib/]. This wiki describes the features of the latest released version of titanlib, however the API reference contains lists of functions for all versions of the API.
+Titanlib consists of a collection of quality control functions that can be applied to observations. The listing of these functions can be found in the (API reference)[https://metno.github.io/titanlib/]. This wiki describes the features of the latest released version of titanlib, however the API reference contains lists of functions for all versions of the API.
 
 ## General concepts
 
