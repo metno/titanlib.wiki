@@ -74,6 +74,23 @@ SCT-core algorithm is:
  ![Image](images/sct_scheme.jpg)
  ![Image](images/sct_crosssec.jpg)
 
+
+## Input parameters
+
+Similar to spatial consistency test, but with some additional parameters.
+
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| max_horizontal_scale | float | m | Maximum horizontal decorrelation length |
+| kth_closest_obs_horizontal_scale | int | | Number of closest observations to consider in the adaptive estimation of the horizontal decorrelation length | 
+| value_mina | vec | ou | 	Minimum admissible value |
+| value_maxa | vec | ou | 	Maximum admissible value |
+| value_minv | vec | ou | 	Minimum valid value |
+| value_maxv | vec | ou | 	Maximum valid value | 
+
+ou = Unit of the observation
+
+
 ## Example (R-code)
 
 ```R
