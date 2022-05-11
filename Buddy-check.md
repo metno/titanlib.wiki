@@ -48,8 +48,8 @@ flags = titanlib.buddy_check(points, temp_obs, radius, num_min,threshold, max_el
 ## R examples
 
 ```R
-radius <- rep( 500000, length(lats))
-num_min <- rep( 5, length(lats))
+radius <- rep( 500000, npoints)
+num_min <- rep( 5, npoints)
 threshold <- 2
 max_elev_diff <- 200
 elev_gradient <- -0.0065
