@@ -7,7 +7,7 @@
   - Tests:
     - [[Buddy check]]
     - [[Buddy event check]]
-    - [[Climatology check]]
+    - [[Climatology range check]]
     - [[First guess test]]
     - [[Isolation check]]
     - [[Range check]]
