@@ -8,10 +8,28 @@ In the case of temperature, elevation differences should be taken into account b
 
 It is possible to specify an optional vector `obs_to_check` to specify whether an observation should be checked. The length of `obs_to_check` must be the same as the vector with the values to check. The buddy check is performed only for values where the corresponding `obs_to_check` element is set to 1, while all values are always used as buddies for checking the data quality.
 
-## Parameters
+## Input parameters
 
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| points | Points | | Point object with station position |
+| values | vec | ou | Observations |
+| radius | vec | m | Search radius |
+| num_min | int | | The minimum number of buddies a station can have  |
+| threshold | float | σ | the variance threshold for flagging a station |
+| max_elev_diff	| float | m | the maximum difference in elevation for a buddy (if negative will not check for heigh difference) |
+| elev_gradient | float | ou/m | linear elevation gradient with height |
+| min_std | float | | If the standard deviation of values in a neighborhood are less than min_std, min_std will be used instead |
+| num_iterations | int | | The number of iterations to perform |
+| obs_to_check | ivec |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
 
+ou = Unit of the observation, σ = Standard deviations
 
+## Returned parameters
+
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| flags | ivec |  | Quality control flag (0=OK, 1=bad) |
 
 ## Python examples
 
