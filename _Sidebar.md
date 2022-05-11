@@ -16,7 +16,6 @@
     - [[Spatial consistency test dual]]
   - Methods:
     - [[Lag reduction filter]]
-  - Tuning parameters:
-    - [[Recommended settings]]
+  - [[Recommended parameters settings]]
 * [[Developer notes]]
 * [[References]]
