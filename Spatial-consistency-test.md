@@ -37,6 +37,11 @@ ou = Unit of the observation
 
 ## Returned parameters
 
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| prob_gross_error | vec |  | Probability of gross error for each observation |
+| rep | vec |  | Coefficient of representativity |
+
 ## Example
 
 ```python
