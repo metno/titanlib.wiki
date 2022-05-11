@@ -19,8 +19,8 @@ flags = gridpp.buddy_event_check(points, precip_obs, radius, num_min,
 
 ```R
 # R code
-radius <- rep( 500000, length(lats))
-num_min <- rep( 5, length(lats))
+radius <- rep( 500000, npoints)
+num_min <- rep( 5, npoints)
 event_threshold <- 0.2
 threshold <- 0.25
 max_elev_diff <- 0
