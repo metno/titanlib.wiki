@@ -74,4 +74,5 @@ To get ready for the examples in the next sections, run the code below to set up
    }
    nc_close(nc)
    points <- Points(lats, lons, elevs)
+   npoints <- length(lats)
    ```
