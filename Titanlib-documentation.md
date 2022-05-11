@@ -6,10 +6,10 @@ Titanlib consists of a collection of quality control functions that can be appli
 
 Titanlib functions have different signatures, but in general have the following components:
 
-- station metadata
-- observations
-- parameters for test
-- outputs
+- Points object containing station position information
+- observation values
+- input parameters for the test
+- output parameters
 
 As an example, consider the isolation check:
 
@@ -18,7 +18,7 @@ points = Points(lats, lons, elevs)
 flags = isolation_check(points, observations, radius)
 ```
 
-where `lats`, `lons`, `elevs` are vectors that represent the stations coordinates, `observations` a vector of observations, `radius` is a parameter required by the test, and `flags` is the output flags of the test.
+where `lats`, `lons`, `elevs` are vectors that represent the stations coordinates, `observations` a vector of observations, `radius` is a parameter required by the test, and `flags` is the output flags (vector) of the test.
 
 ### Station metadata
 
