@@ -2,6 +2,21 @@ Stations that are isolated in space (i.e. no nearby stations) are difficult to Q
 
 The isolation check flags stations that have fewer than `num_min` buddies within a specified `radius` [m].
 
+## Input parameters
+
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| points | Points | | Point object with station position |
+| num_min | int / ivec |  | required number of observations |
+| radius | float / vec | m | search radius |
+| vertical_radius | float / vec | m | Vertical search radius |
+
+## Returned parameters
+
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| flags	| ivec  |  | vector of return flags |
+
 ## Example
 
 ```python
