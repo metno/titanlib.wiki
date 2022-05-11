@@ -56,5 +56,7 @@ elev_gradient <- -0.0065
 min_std <- 1
 num_iterations <- 5
 points <- Points(lats, lons, elevs)
-flags <- buddy_check(points, temp_obs, radius, num_min, threshold, max_elev_diff, elev_gradient, min_std, num_iterations)
+flags <- buddy_check( points, temp_obs, radius, num_min, threshold, 
+                      max_elev_diff, elev_gradient, min_std,
+                      num_iterations)
 ```
