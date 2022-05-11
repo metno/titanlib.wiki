@@ -16,7 +16,6 @@
     - [[Spatial consistency test dual]]
   - Methods:
     - [[Lag reduction filter]]
-  - [[Dataset interface]]
 * [[Titan tuner]]
 * [[Developer notes]]
 * [[References]]
