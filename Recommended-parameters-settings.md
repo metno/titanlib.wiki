@@ -20,7 +20,7 @@ Titantuner also presents a GUI for manually tuning parameters. Users can manipul
 
 MET Norway is using the following sequence of tests for producing gridded analyses using Synop and citizen observations (Netatmo, etc):
 
-|    | Test | Settings |
+|    | Test | Parameters |
 | ----------- | ---- | ---- |
 | 1 | range_check | min=-50, max=50 |
 | 2 | buddy_check | radius=5000 |
