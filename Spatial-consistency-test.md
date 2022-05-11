@@ -19,7 +19,7 @@ The background for the OI is computed by finding a suitable vertical profile of 
 | Parameter   | Type | Unit | Description |
 | ----------- | ---- | ---- | ----------- |
 | points | Points | | Point object with station position |
-| values | vec | * | Observations |
+| values | vec | ou | Observations |
 | num_min_prof | int | | Minimum number of observations to compute vertical profile |
 | inner_radius | float | m | Radius for flagging |
 | outer_radius | float | m | Radius for computing OI and background |
@@ -32,7 +32,7 @@ The background for the OI is computed by finding a suitable vertical profile of 
 | prob_gross_error | vec |  | Probability of gross error for each observation |
 | rep | vec |  | Coefficient of representativity |
 | obs_to_check | ivec |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
-* = Unit of the observation
+ou = Unit of the observation
 
 ## Example
 
