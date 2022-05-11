@@ -23,7 +23,7 @@ It is possible to specify an optional vector `obs_to_check` to specify whether a
 | num_iterations | int | | The number of iterations to perform |
 | obs_to_check* | ivec |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
 
-* optional, ou = Unit of the observation, σ = Standard deviations
+\* optional, ou = Unit of the observation, σ = Standard deviations
 
 ## Returned parameters
 
