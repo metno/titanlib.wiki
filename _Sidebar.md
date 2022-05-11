@@ -1,7 +1,7 @@
 * [[Introduction|Home]]
 * [[Installation]]
-* [[Data for testing]]
 * [[Titanlib documentation]]
+  - [[Data for testing]]
   - [[Python specific]]
   - [[R specific]]
   - Tests:
