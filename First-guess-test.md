@@ -29,13 +29,10 @@ FGT-core algorithm is:
 ## Example (R-code)
 
 ```R
-lats = c(60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60)
-lons = 10 + 0.005 * 0:(length(lats)-1)
-elevs = rep(0, length(lats))
-values = round( 10*sin(lons*2*base::pi/(max(lons)-min(lons))), 2)
-obs_to_check = rep(1, length(lats))
-background_values = rep(0, length(lats))
-background_uncertainties = rep(1, length(lats))
+N = length(lats)
+obs_to_check = rep(1, N)
+background_values = rep(0, N)
+background_uncertainties = rep(1, N)
 background_elab_type = "MedianOuterCircle"
 N = length(lats)
 num_min_outer = 3
@@ -50,14 +47,14 @@ max_horizontal_scale = 100000
 kth_closest_obs_horizontal_scale = 2
 tpos = rep(1,N) * 5
 tneg = rep(1,N) * 5
-values_mina = values - 20
-values_maxa = values + 20
-values_minv = values - 1
-values_maxv = values + 1
+values_mina = temp_obs - 20
+values_maxa = temp_obs + 20
+values_minv = temp_obs - 1
+values_maxv = temp_obs + 1
 debug = T
 basic = T
 points = Points(lats, lons, elevs)
-res<-fgt( points, values, obs_to_check, background_values, background_uncertainties, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, values_mina, values_maxa, values_minv, values_maxv, tpos, tneg, debug, basic)
+res<-fgt( points, temp_obs, obs_to_check, background_values, background_uncertainties, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, values_mina, values_maxa, values_minv, values_maxv, tpos, tneg, debug, basic)
 # flags (0=good; 1=bad)
 res[[1]]
 # z-score (only when flag==1)
