@@ -58,6 +58,7 @@ The final flags can be retrieved from the dataset object at the end.
 Here is an example:
 ```
 dataset = titanlib.Dataset(lats, lons, elevs, values)
+dataset.range_check(min, max)
 dataset.isolation_check(radius)
 print(dataset.flags)
 ```
