@@ -3,7 +3,7 @@
 The easiest is to install the latest release of the package using pip, which comes with precompiled binaries so no non-python dependencies are required:
 
 ```bash
-pip3 install titanlib --user
+pip install titanlib
 ```
 
 To check that the installation worked, run the following in python3:
