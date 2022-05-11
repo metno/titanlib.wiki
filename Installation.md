@@ -6,7 +6,7 @@ The easiest is to install the latest release of the package using pip, which com
 pip install titanlib
 ```
 
-To check that the installation worked, run the following in python3:
+To check that the installation worked, run the following in python:
 ```python
 import titanlib
 print(titanlib.version())
