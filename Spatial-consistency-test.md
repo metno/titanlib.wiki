@@ -14,7 +14,7 @@ The background for the OI is computed by finding a suitable vertical profile of 
 
  ![Image](images/sct.png)
 
-## parameters
+## Input parameters
 
 | Parameter   | Type | Unit | Description |
 | ----------- | ---- | ---- | ----------- |
@@ -34,6 +34,8 @@ The background for the OI is computed by finding a suitable vertical profile of 
 | obs_to_check | ivec |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
 
 ou = Unit of the observation
+
+## Returned parameters
 
 ## Example
 
