@@ -46,3 +46,20 @@ Parameters can either be scalars or vectors. If they are scalar, the single valu
 ### Return values
 
 Each function returns a vector of flags, where a value of 0 means the observation passed the test and a value of 1 meaning it was flagged. The size of the output is the same as the number of stations in the input.
+
+### Dataset interface 
+
+Titanlib also includes a dataset class that simplifies the running of multiple tests on the same data.
+
+First a dataset object is created. All titanlib functions can be run on this dataset. The functions are similar to the regular API except that the station metadata and observations need not be specified, since they are stored in the dataset object.
+
+The dataset object also keeps track of which observations have been flagged by earlier tests and only uses non-flagged observations in subsequent tests.
+
+The final flags can be retrieved from the dataset object at the end.
+
+Here is an example:
+```
+dataset = titanlib.Dataset(lats, lons, elevs, values)
+dataset.range_check(min, max)
+print(dataset.flags)
+```
