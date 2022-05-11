@@ -1,7 +1,4 @@
 This wiki page documents the many tests of titanlib and shows examples in python and R.
-## API reference
-
-The reference for available functions in the titanlib API is found [[here|https://metno.github.io/titanlib/]].
 
 ## News
 
