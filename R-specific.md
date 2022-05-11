@@ -54,3 +54,13 @@ When a function is expected to return more than one element, then they are retur
    make build-r
    ```
 
+## Setup for examples
+
+To get ready for the examples in the next sections, run the code below to set up necessary variables.
+
+   ```
+   titanlib_path <- "../build"
+   dyn.load( file.path( titanlib_path, 
+                        paste("swig/R/titanlib", .Platform$dynlib.ext, sep="")))
+   source(   file.path( titanlib_path,"swig/R/titanlib.R"))
+   ```
