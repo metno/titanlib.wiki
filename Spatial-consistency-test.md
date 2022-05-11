@@ -32,6 +32,7 @@ The background for the OI is computed by finding a suitable vertical profile of 
 | prob_gross_error | vec |  | Probability of gross error for each observation |
 | rep | vec |  | Coefficient of representativity |
 | obs_to_check | ivec |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
+
 ou = Unit of the observation
 
 ## Example
