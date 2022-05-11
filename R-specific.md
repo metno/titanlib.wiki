@@ -73,4 +73,5 @@ To get ready for the examples in the next sections, run the code below to set up
      if ( nc$var[[i]]$name == "precipitation_amount") precip_obs <- ncvar_get( nc, nc$var[[i]])
    }
    nc_close(nc)
+   points <- Points(lats, lons, elevs)
    ```
