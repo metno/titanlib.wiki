@@ -17,7 +17,7 @@ As an example, consider the isolation check:
 
 ```
 points = Points(lats, lons, elevs)
-flags = buddy_check(points, observations, radius)
+flags = isolation_check(points, observations, radius)
 ```
 
 where `lats`, `lons`, `elevs` are vectors that represent the stations coordinates, `observations` a vector of observations, `radius` is a parameter required by the test, and `flags` is the output flags of the test.
@@ -60,6 +60,6 @@ The final flags can be retrieved from the dataset object at the end.
 Here is an example:
 ```
 dataset = titanlib.Dataset(lats, lons, elevs, values)
-dataset.range_check(min, max)
+dataset.isolation_check(radius)
 print(dataset.flags)
 ```
