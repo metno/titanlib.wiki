@@ -10,6 +10,40 @@ As an example of application, suppose that the background values are extracted f
 
 As an additional example, `fgt` can be used to implement a buddy check. In fact, if `background_values` and `background_uncertainties` are derived from those observations surrounding the observations to check, then we have implemented a buddy check. With reference to the specification of the background-type at page [[Spatial-consistency-test-resistant]], all background types -except for "External"- implement a buddy check.
 
+## Input parameters
+
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| points | Points | | Point object with station position |
+| values | vec | ou | Observations |
+| obs_to_check |  |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation | 
+| background_values |  |  | external background value (not used if background_elab_type!=external) |
+| background_uncertainties |  |  | uncertainty of the external background value (not used if background_elab_type!=external, optional when background_elab_type=external) |
+| background_elab_type | enum |  | one of: vertical_profile, vertical_profile_Theil_Sen, mean_outer_circle, external |
+| num_min_outer | int |  | Minimum number of observations inside the outer circle to compute FGT |
+| num_max_outer | int  |  | Maximum number of observations inside the outer circle used |
+| num_min_prof | int |  | Minimum number of observations to compute vertical profile |
+| inner_radius | float | m | Radius for flagging | 
+| outer_radius | float | m |	Radius for computing OI and background | 
+| num_iterations | int |  | Number of FGT iterations |
+| min_elev_diff	| float | m | Minimum elevation difference to compute vertical profile |
+| value_mina | vec | ou | Minimum admissible value |
+| value_maxa | vec | ou | Maximum admissible value |
+| value_minv | vec | ou | Minimum valid value |
+| value_maxv | vec | ou | Maximum valid value |
+| tpos	| vec |  | FGT-score threshold. Positive deviation allowed |
+| tneg	| vec |  | FGT-score threshold. Negative deviation allowed |
+| debug	|  |  | Verbose output |
+
+ou = Unit of the observation
+
+## Returned parameters
+
+| Parameter   | Type | Unit | Description |
+| ----------- | ---- | ---- | ----------- |
+| flags | ivec |  | Quality control flag (0=OK, 1=bad) |
+| scores | vec |  | FGT-score. The higher the score, the more likely is the presence of a gross measurement error |
+
 Algorithm
 ---------
 
