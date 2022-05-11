@@ -18,7 +18,7 @@ Titantuner also presents a GUI for manually tuning parameters. Users can manipul
 
 ### Temperature
 
-MET Norway is using the following sequence of tests:
+MET Norway is using the following sequence of tests for producing gridded analyses using Synop and citizen observations (Netatmo, etc):
 
 |    | Test | Settings |
 | ----------- | ---- | ---- |
