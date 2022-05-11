@@ -1,4 +1,4 @@
-Description and use cases
+Flag if observation values are outside a given minimum and maximum range. 
 
 ## Input parameters
 
