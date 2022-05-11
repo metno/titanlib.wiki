@@ -16,6 +16,8 @@
     - [[Spatial consistency test dual]]
   - Methods:
     - [[Lag reduction filter]]
-* [[Titan tuner]]
+  - Tuning parameters:
+    - Recommended settings
+    - [[Titan tuner]]
 * [[Developer notes]]
 * [[References]]
