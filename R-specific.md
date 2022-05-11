@@ -68,7 +68,7 @@ To get ready for the examples in the next sections, run the code below to set up
    for (i in 1:nc$nvars) {
      if ( nc$var[[i]]$name == "latitude") lats <- ncvar_get( nc, nc$var[[i]])
      if ( nc$var[[i]]$name == "longitude") lons <- ncvar_get( nc, nc$var[[i]])
-     if ( nc$var[[i]]$name == "altitude") zs <- ncvar_get( nc, nc$var[[i]])
+     if ( nc$var[[i]]$name == "altitude") elevs <- ncvar_get( nc, nc$var[[i]])
      if ( nc$var[[i]]$name == "air_temperature_2m") temp_obs <- ncvar_get( nc, nc$var[[i]])
      if ( nc$var[[i]]$name == "precipitation_amount") precip_obs <- ncvar_get( nc, nc$var[[i]])
    }
