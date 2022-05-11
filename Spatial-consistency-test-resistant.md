@@ -77,36 +77,32 @@ SCT-core algorithm is:
 ## Example (R-code)
 
 ```R
-lats <- c(60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60)
-lons <- 10 + 0.005 * 0:(length(lats)-1)
-elevs <- rep(0, length(lats))
-values <- round( 10*sin(lons*2*base::pi/(max(lons)-min(lons))), 2)
-obs_to_check = rep(1, length(lats))
-background_values = rep(0, length(lats))
-background_elab_type = "MedianOuterCircle"
-N = length(lats)
-num_min_outer = 3
-num_max_outer = 10
-inner_radius = 20000
-outer_radius = 50000
-num_iterations = 10
-num_min_prof = 1
-min_elev_diff = 100
-min_horizontal_scale = 250 
-max_horizontal_scale = 100000
-kth_closest_obs_horizontal_scale = 2
-vertical_scale = 200
-tpos = rep(1,N) * 16
-tneg = rep(1,N) * 16
-eps2 = rep(1,N) * 0.5
-values_mina = values - 20
-values_maxa = values + 20
-values_minv = values - 1
-values_maxv = values + 1
-debug = T
-basic = T
-points = Points(lats, lons, elevs)
-res <- sct_resistant(points, values, obs_to_check, background_values, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, min_horizontal_scale, max_horizontal_scale, kth_closest_obs_horizontal_scale, vertical_scale, values_mina, values_maxa, values_minv, values_maxv, eps2, tpos, tneg, debug, basic)
+# R code
+obs_to_check <- rep(1, npoints)
+background_values <- rep(0, npoints)
+background_elab_type <- "MedianOuterCircle"
+num_min_outer <- 3
+num_max_outer <- 10
+inner_radius <- 20000
+outer_radius <- 50000
+num_iterations <- 10
+num_min_prof <- 1
+min_elev_diff <- 100
+min_horizontal_scale <- 250 
+max_horizontal_scale <- 100000
+kth_closest_obs_horizontal_scale <- 2
+vertical_scale <- 200
+tpos <- rep(1,N) * 16
+tneg <- rep(1,N) * 16
+eps2 <- rep(1,N) * 0.5
+values_mina <- precip_obs - 20
+values_maxa <- precip_obs + 20
+values_minv <- precip_obs - 1
+values_maxv <- precip_obs + 1
+debug <- T
+basic <- T
+points <- Points(lats, lons, elevs)
+res <- sct_resistant( points, precip_obs, obs_to_check, background_values, background_elab_type, num_min_outer, num_max_outer, inner_radius, outer_radius, num_iterations, num_min_prof, min_elev_diff, min_horizontal_scale, max_horizontal_scale, kth_closest_obs_horizontal_scale, vertical_scale, values_mina, values_maxa, values_minv, values_maxv, eps2, tpos, tneg, debug, basic)
 # flags
 print( res[[1]])
 # scores
