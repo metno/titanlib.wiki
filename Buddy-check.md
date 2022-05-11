@@ -8,6 +8,11 @@ In the case of temperature, elevation differences should be taken into account b
 
 It is possible to specify an optional vector `obs_to_check` to specify whether an observation should be checked. The length of `obs_to_check` must be the same as the vector with the values to check. The buddy check is performed only for values where the corresponding `obs_to_check` element is set to 1, while all values are always used as buddies for checking the data quality.
 
+## Parameters
+
+
+
+
 ## Python examples
 
 ```python
