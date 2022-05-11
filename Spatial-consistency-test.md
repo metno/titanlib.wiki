@@ -65,3 +65,26 @@ flags, prob, rep = gridpp.sct(points,
     neg,
     eps2)
 ```
+
+
+```R
+# R code
+pos <- rep( 4, npoints)
+neg <- rep( 8, npoints)
+eps2 <- rep( 0.5, npoints)
+
+res <- sct(points, temp_obs,
+           5,      # num_min
+           100,    # num_max
+           50000,  # inner_radius
+           150000, # outer_radius
+           5,      # num_iterations
+           20,     # num_min_prof
+           200,    # min_elev_diff
+           10000,  # min_horizonal_scale
+           200,    # vertical_scale
+           pos,
+           neg,
+           eps2)
+flags <- res[[1]]; prob <- res[[2]]; rep <- res[[3]]
+```
