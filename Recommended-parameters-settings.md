@@ -24,7 +24,9 @@ MET Norway is using the following sequence of tests for producing gridded analys
 | ----------- | ---- | ---- |
 | 1 | range_check | min=-50, max=50 |
 | 2 | buddy_check | radius=5000 |
-| 3 | sct | radius=10000 |
+| 3 | sct | radius=10000, pos=4 (12 for Synop), neg=8 (12 for Synop) |
+| 4 | isolation | num_min=5, radius=15000 |
+
 
 ### Tests
 
