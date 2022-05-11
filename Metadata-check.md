@@ -5,10 +5,12 @@ The metadata check flags stations with invalid latitude, longitude, and/or eleva
 | Parameter   | Type | Unit | Description |
 | ----------- | ---- | ---- | ----------- |
 | points | Points | | Point object with station position |
-| check_lat | bool |  | Should latitudes be checked? |
-| check_lon | bool |  | Should longitudes be checked? |
-| check_elev | bool |  | Should elevations be checked? |
-| check_laf | bool |  | Should land area fractions be checked? |
+| check_lat* | bool |  | Should latitudes be checked? |
+| check_lon* | bool |  | Should longitudes be checked? |
+| check_elev* | bool |  | Should elevations be checked? |
+| check_laf* | bool |  | Should land area fractions be checked? |
+
+\* optional. All optional parameters default to `true`.
 
 ## Returned parameters
 
