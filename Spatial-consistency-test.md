@@ -46,19 +46,22 @@ ou = Unit of the observation
 ## Example
 
 ```python
-num_min = 5
-num_max = 100
-inner_radius = 50000
-outer_radius = 150000
-num_iterations = 5
-num_min_prof = 20
-min_elev_diff = 200
-min_horizontal_scale = 10000
-verical_scale = 200
 pos = np.full(points.size(), 4)
 neg = np.full(points.size(), 8)
 eps2 = np.full(points.size(), 0.5)
-flags = gridpp.sct(points, temp_obs, num_min, num_max, inner_radius, outer_radius,
-            num_iterations, num_min_prof, min_elev_diff, min_horizonal_scale, vertical_scale,
-            pos, neg, eps2)
+
+flags, prob, rep = gridpp.sct(points,
+    temp_obs,
+    5,      # num_min
+    100,    # num_max
+    50000,  # inner_radius
+    150000, # outer_radius
+    5,      # num_iterations
+    20,     # num_min_prof
+    200,    # min_elev_diff
+    10000,  # min_horizonal_scale
+    200,    # vertical_scale
+    pos,
+    neg,
+    eps2)
 ```
