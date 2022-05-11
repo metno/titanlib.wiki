@@ -47,7 +47,7 @@ Parameters can either be scalars or vectors. If they are scalar, the single valu
 
 Each function returns a vector of flags, where a value of 0 means the observation passed the test and a value of 1 meaning it was flagged. The size of the output is the same as the number of stations in the input.
 
-### Dataset interface 
+## Dataset interface 
 
 Titanlib also includes a dataset class that simplifies the running of multiple tests on the same data.
 
