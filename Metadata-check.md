@@ -20,6 +20,6 @@ The metadata check flags stations with invalid latitude, longitude, and/or eleva
 
 ```python
 flags = titanlib.metadata_check(
-    True, True, True, True
+    points, True, True, True, True
 )
 ```
