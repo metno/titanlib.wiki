@@ -1,4 +1,4 @@
-Flag if observation values are outside a given minimum and maximum range. 
+Flag if observation values are outside a given minimum and maximum range. Can for example be used to check if the values are outside the range the sensor is able to measure, or outside the local recorded extremes. 
 
 ## Input parameters
 
