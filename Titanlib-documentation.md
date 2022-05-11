@@ -47,7 +47,7 @@ Each function returns a vector of flags, where a value of 0 means the observatio
 
 ## Dataset interface 
 
-Titanlib also includes a dataset class that simplifies the running of multiple tests on the same data.
+In a typical QC pipeline, a sequence of tests are run on the input data. After each test, only the remaining non-flagged observations should be use in the susequent tests. There is a lot of complicated logic involved with this process. Titanlib therefore includes a dataset class that simplifies the running of multiple tests on the same data.
 
 First a dataset object is created. All titanlib functions can be run on this dataset. The functions are similar to the regular API except that the station metadata and observations need not be specified, since they are stored in the dataset object.
 
