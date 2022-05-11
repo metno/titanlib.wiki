@@ -25,3 +25,11 @@ radius = 15000
 num_min = 5
 flags = titanlib.isolation_check(points, num_min, radius)
 ```
+
+```R
+# R code
+radius = 15000 # m
+num_min = 5
+flags = isolation_check(points, num_min, radius)
+```
+
