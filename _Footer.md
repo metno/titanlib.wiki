@@ -1,1 +1,1 @@
-Copyright © 2019-2022 Norwegian Meteorological Institute
+Copyright © 2019-2023 Norwegian Meteorological Institute
