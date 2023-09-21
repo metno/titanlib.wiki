@@ -50,7 +50,7 @@ pos = np.full(points.size(), 4)
 neg = np.full(points.size(), 8)
 eps2 = np.full(points.size(), 0.5)
 
-flags, prob, rep = gridpp.sct(points,
+flags, prob, rep = titanlib.sct(points,
     temp_obs,
     5,      # num_min
     100,    # num_max
