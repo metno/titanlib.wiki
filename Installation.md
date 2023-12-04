@@ -46,11 +46,13 @@ cmake ..
 sudo make install
 ```
 This will install the library in `/usr/local/lib/libtitanlib.so`.
-In case you don't have sudo rights, then use:
+If you don't have sudo rights or want to install the library in a different directory, you can use the following cmake command:
 
 ```bash
 cmake .. -DCMAKE_INSTALL_PREFIX=your_directory_here
 ```
+
+Replace _your_directory_here_ with the desired installation path.
 
 ### 5) Install the python bindings
 
