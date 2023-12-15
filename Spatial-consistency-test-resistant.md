@@ -22,9 +22,14 @@ The output includes a quality flag _p_-vector for each observation and diagnosti
 | 11 | isolated observation, it is the only observation inside the inner circle |
 | 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
 
+
+**Defining the Range of Valid and Admissible Values**
+
 The`sct_resistant` function necessitates defining two distinct ranges around each observed value: the _valid_ value range (`values_minv`, `values_maxv`) and the _admissible_ value range (`values_mina`, `values_maxa`). Users must determine the minimum (_valid_ range) and maximum (_admissible_ range) levels of uncertainty for an independent estimate of a given observation. Consequently, if the discrepancies between observations and independent estimates fall within the valid value range in a predefined area, the observations are deemed reliable. Conversely, significant deviations beyond the admissible value range from the independent estimate cast doubt on the observed value. This concept is depicted in the figures [Figure](images/sct_crosssec.jpg) for the cross-section and [Figure](images/sct_scheme.jpg) for the scheme.
 
 To illustrate, consider setting ranges for temperature. A valid value range might be ±1°C around observed values, indicating that an independent estimate within this margin is acceptable. In contrast, an admissible value range of ±20°C implies that any independent estimate beyond this threshold potentially signifies an unreliable observation.
+
+NOTE: Users must individually set the ranges for each observation using the "observations" vector. in the context of the example above, for the admissible values range, they should define `values_mina` as "observations - 20" and `values_maxa` as "observations + 20". A similar method should be used for determining the range of valid values.
 
 Algorithm
 ---------
