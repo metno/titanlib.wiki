@@ -1,23 +1,18 @@
-`sct_resistant` is an alternative spatial consistency test (SCT) which is more resistant to outliers in the observations than `sct`.
-The drawback is that `sct_resistant` is usually much slower than `sct`.
+The `sct_resistant` function offers a more outlier-resistant spatial consistency test (SCT) compared to the standard `sct`, though it typically operates at a slower pace.
 
-The vector with the _p_ observed values is `values` and their position vectors are given as `points` (latitude, longitude and elevation).
-The user can specify which observations to check through the _p_-vector `obs_to_check` (_i_ th element: 1, check the _i_ th observation; 0, use the  _i_ th observation without checking it).
+In this method, the _p_ observed values are represented by a _p_-vector, `values`, and their geographical positions by points (latitude, longitude, and elevation). Users can select which observations to analyze using the `obs_to_check` vector, where a '1' indicates checking the corresponding observation and a '0' signifies using it without verification.
 
-Analogously to `sct`, `sct_resistant` is applied in a moving window fashion across the domain. The algorithm identifies several _centroid_ observations and around each of them inner circles and outer circles are defined.
-The procedure allows for a local adaptation of the SCT, since most of the parameters are location-dependent.
+Like `sct`, `sct_resistant` employs a moving window approach across the area of interest. It identifies several 'centroid' observations, around which inner and outer circles are established. This approach allows for localized customization of the SCT, with many parameters being dependent on location.
 
-An important SCT component is the specification of a background, or first-guess for each observation.
-The background values are computed taking into account all observations inside an outer circle.
-Available options are:
+An important aspect of SCT is determining a background or a preliminary guess for each observation. This is achieved by considering all observations within an outer circle, with several options available:
 
-* VerticalProfile. Estimate the background as a function of the observation elevations as done in the paper by Frei (2014). Optimized for temperature profiles in complex terrains.
-* VerticalProfileTheilSen. Estimate the background as a function of the observation elevations with the Theil-Sen linear regression (Wilks (2019)). If compared to VerticalProfile, this option implements a method that is more resistant to outliers in the data.
-* MeanOuterCircle. The background is constant and it is set to the mean value of the observations.
-* MedianOuterCircle. The background is constant and it is set to the median value of the observations.
-* External. The background values are given by the user.
+* VerticalProfile. Estimates the background based on observation elevations, optimized for temperature profiles in complex terrains, as detailed in Frei (2014).
+* VerticalProfileTheilSen. Uses Theil-Sen linear regression (as per Wilks (2019)) to estimate the background, which is more resistant to data outliers than the VerticalProfile method.
+* MeanOuterCircle. Sets a constant background based on the mean value of observations within the outer circle.
+* MedianOuterCircle. Uses the median value of observations within the outer circle as a constant background.
+* External. Allows users to provide their own background values.
 
-Returned values are: the _p_-vector of the quality flags and diagnostics for the bad observations (the z-score, see the SCT-core algorithm reported in the following).
+The output includes a quality flag _p_-vector for each observation and diagnostics for any observations flagged as unreliable, such as the z-score, in line with the core SCT algorithm described subsequently.
 
 | flag | description |
 |------|-------------|
@@ -27,12 +22,9 @@ Returned values are: the _p_-vector of the quality flags and diagnostics for the
 | 11 | isolated observation, it is the only observation inside the inner circle |
 | 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
 
-`sct_resistant` requires the specification of two ranges of values around each observed value, namely: the range of _valid_ values (`values_minv`,`values_maxv`) and the range of _admissible_ values (`values_mina`,`values_maxa`).
-Given an observation to be tested, the user is asked to quantify the minimum (_valid_ range) and maximum (_admissible_ range) uncertainty levels associated with an independent estimate of that observation. In this way, when in a predefined region the deviations between observations and independent estimates are within the range of _valid_ values, then we can directly judge all observations as good. On the other hand, when an observation deviates by more than the range of _admissible_ values from its independent estimate, then this would make us question the observed value.
-The situation is illustrated in the [Figure](images/sct_crosssec.jpg) for the cross-section drawn in [Figure](images/sct_scheme.jpg).
-An Example may clarify how to set the ranges. 
-For temperature, the range of valid values could be ±1&deg;C around the observed values, because for each observation we accept that an independent estimate based on neighboring observations within this range is good _enough_. 
-The range of admissible values could be set to ±20&deg;C, because an independent estimate outside this range would make the observations possibly a bad one.
+The`sct_resistant` function necessitates defining two distinct ranges around each observed value: the _valid_ value range (`values_minv`, `values_maxv`) and the _admissible_ value range (`values_mina`, `values_maxa`). Users must determine the minimum (_valid_ range) and maximum (_admissible_ range) levels of uncertainty for an independent estimate of a given observation. Consequently, if the discrepancies between observations and independent estimates fall within the valid value range in a predefined area, the observations are deemed reliable. Conversely, significant deviations beyond the admissible value range from the independent estimate cast doubt on the observed value. This concept is depicted in the figures [Figure](images/sct_crosssec.jpg) for the cross-section and [Figure](images/sct_scheme.jpg) for the scheme.
+
+To illustrate, consider setting ranges for temperature. A valid value range might be ±1°C around observed values, indicating that an independent estimate within this margin is acceptable. In contrast, an admissible value range of ±20°C implies that any independent estimate beyond this threshold potentially signifies an unreliable observation.
 
 Algorithm
 ---------
