@@ -29,7 +29,7 @@ To illustrate, consider setting ranges for temperature. A valid value range migh
 Algorithm
 ---------
 
-This algorithm represents a detailed and iterative approach to assess the quality of spatial observations, adjusting for potential outliers and varying conditions across different locations. It emphasizes the importance of local context in evaluating observation quality, combining statistical analysis with spatial considerations.
+This algorithm represents an iterative approach to assess the quality of observations, adjusting for potential outliers and varying conditions across different locations. It emphasizes the importance of local context in evaluating observation quality, combining statistical analysis with spatial considerations.
 
 The primary algorithm for sct_resistant, along with the core SCT algorithm, is outlined as follows (see the Figures as references):
 
