@@ -29,38 +29,42 @@ To illustrate, consider setting ranges for temperature. A valid value range migh
 Algorithm
 ---------
 
-The main algorithm is (see the Figures as references):
+This algorithm represents a detailed and iterative approach to assess the quality of spatial observations, adjusting for potential outliers and varying conditions across different locations. It emphasizes the importance of local context in evaluating observation quality, combining statistical analysis with spatial considerations.
 
-* `num_iterations` specifies how many sweeps of all observations will be performed, each time learning from the previous iteration and testing only those observations that are left without a decision. 
-  As a measure of precaution, during the first sweep, SCT-core is allowed to flag bad observations only.
-  If no bad observations are found, then the procedure exits the loop immediately.
-    * FOR all observations (i=1,...,p) DO
-        * Assess if the i-th location is suitable as a centroid of the concentric outer and inner circles, having radii of `inner_radius` [m] and  `outer_radius` [m], respectively. A location is suitable as a centroid if the corresponding observation has not previously been flagged as either good or bad.
-        * Select the subset of p\_out observations inside the outer circle, with p\_out greater or equal to `num_min_outer` and lesser or equal to `num_max`
-        * Select the subset of p\_in observations inside the inner circle
-        * Select the subset of p\_test observations inside the inner circle and not tested yet
-        * Assess if the i-th location is isolated, that is when there are no other observations inside the inner circle OR p\_out < `num_min`. Observations from isolated locations can not be checked, because the distinction between RE and GE is deemed as not reliable and they get flagged with the codes 11 and 12.
-        * Calculate the background over the p\_out observations (if it is not given beforehand as an input vector to the function)
-        * Shortcut: if the observations and the backgrounds at all p\_test observations are close enough, then flag all p\_test observations as good. The condition is that the background at each location to test is within the corresponding range of valid values.
-        * SCT-core: Perform SCT over the p\_test observations, considering the p\_out observations and based on the statistics collected on the p\_in observations, either flag the worst observation as bad or all of them as good ones.
-* Perform two additional iterations of the previous loop.
-    * First iteration, consider as centroids all the observations without a decision on their quality. This may happen when we reached `num_iterations` of the previous loop.
-    * Second iteration, consider as centroids all the bad observations and make use of good observations only. A bad observation can be saved if it passes the final round.
+The primary algorithm for sct_resistant, along with the core SCT algorithm, is outlined as follows (see the Figures as references):
 
-SCT-core algorithm is:
+***Main Algorithm***
 
-* Estimate the correlations between errors at nearby locations by means of an analytical function. The calculations are based on adaptive (i.e. they vary over the domain) estimates of horizontal and vertical de-correlation length. The required inputs are: the `kth_closest_obs_horizontal_scale`, that is used to find the horizontal de-correlation length D as the average distance between the locations in the outer circle and their k-th closest observation location. D is constrained to lie in the predefined range of values delimited by `min_horizontal_scale` and `max_horizontal_scale`. The vertical de-correlation length is set to `vertical_scale`.
-* FOR all p\_in observations (_i_ is the index over observations in the inner circle) DO
-    * compute the i-th analysis and leave-one-out cross-validation (cv-) analysis using OI, which in turns uses the correlations obtained above
-* collect the statistics of the variable _chi_ = square.root( (observation - analysis) * (observation - cv-analysis)) considering only those values when cv-analysis is within the range of admissible values.
-* if the user chooses a basic version of the test (i.e. `basic` is set to true) THEN
-    * _z_ = _chi_
-* ELSE
-    * compute the normalized deviations _z_ = ( _chi_ - median( _chi_ ) ) / interquartile_range( _chi_ ) for the observations to test
-* if at least one of the p\_test observations to test has a _z_ value that is outside the specified thresholds (`tpos` and `tneg`) THEN
-    * flag the observation with the worst _z_ as bad (NOTE: this is the score returned by `sct_resistant`)
-* ELSE
-    * flag all observations as good ones
+* Initialization:
+    * Define `num_iterations` for the number of sweeps through all observations.
+    * In the first iteration, only flag bad observations. If none are found, exit the loop.
+* Loop Over Observations:
+    * For each observation:
+        * Determine if it's a suitable centroid for the concentric circles based on its status (neither previously flagged as good nor bad).
+        * Select observations within the outer circle (**p_out**, with p_out greater or equal to `num_min_outer` and lesser or equal to `num_max`) and inner circle (**p_in**).
+        * Choose observations within the inner circle not yet tested (**p_test**).
+        * Check for isolated locations, which cannot be reliably tested and are thus flagged with specific codes. Conditions are 0 observations inside the inner circle OR p_out < `num_min`and the codes returned are 11 and 12.
+        * Calculate or assign background values for **p_out** observations.
+        * If observations and backgrounds for all **p_test** are close enough, flag them as good. The condition is that the background at each location to test is within the corresponding **range of valid values**.
+        * Apply the SCT-core: flag the worst observation as bad or all as good based on statistics from **p_in**.
+* Two Additional Iterations are performed:
+    * First iteration focuses on observations yet to be decided. Consider as centroids all the observations yet to be decided (this may happen when we reached `num_iterations` of the previous loop).
+    * Second iteration revisits bad observations, potentially reconsidering them as good based on new information. Consider as centroids all bad observations and use good observations only. Bad observations can be saved if they pass the final round.
+
+***SCT-core algorithm***
+
+* Correlation Estimation:
+    * Use an analytical function to estimate error correlations at nearby locations.
+    * Determine horizontal and vertical de-correlation lengths using adaptive estimates and predefined scales. `kth_closest_obs_horizontal_scale` determines the horizontal de-correlation length as the average distance between locations in the **outer circle** and their k-th nearest observation. This value is confined within the predefined `min_horizontal_scale` and `max_horizontal_scale`. The vertical de-correlation length is set by `vertical_scale`.
+* Loop Over **Inner Circle** Observations:
+    * Compute analysis and cross-validation analysis for each observation.
+    * Collect statistics of the variable **chi** = square.root[(observation - analysis) * (observation - cv-analysis)]. Only include values where the cross-validation analysis falls within the **range of admissible values**.
+* Analysis:
+    * If in basic mode, use **chi** as the z-score.
+    * Otherwise, compute normalized deviations **z** = (chi - median( chi )) / interquartile_range(chi).
+    * If any **p_test** observation has a **z** value outside thresholds, flag the worst as bad.
+    * Otherwise, flag all as good.
+
 
 
  ![Image](images/sct_scheme.jpg)
