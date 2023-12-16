@@ -1,57 +1,33 @@
-`sct_dual` is based on the definition of an event, which may or may not happen at a location, and the Spatial Consistency Test (SCT) is performed for dichotomous variables (such as, "Yes-event: yes, the event happened" versus "No-event: no, it did not happen").
+`sct_dual` is based on the concept of an event, which may or may not occur at a specific location. The Spatial Consistency Test (SCT) is applied to dichotomous variables, such as 'Yes-event: the event occurred' or 'No-event: the event did not occur.'
 
-The vector with the _p_ observed values is `values` and their position vectors are given as `points` (latitude, longitude and elevation).
-The user can specify which observations to check through the _p_-vector `obs_to_check` (_i_ th element: 1, check the _i_ th observation; 0, use the  _i_ th observation without checking it).
+This method involves a vector containing _p_ observed values, known as `values`, along with their corresponding position vectors, expressed as points (latitude, longitude, and elevation). Users can select which observations to assess using the p-vector `obs_to_check` (where the _i_ th element: 1, indicates checking the _i_ th observation; 0, means using the _i_ th observation without checking).
 
-As for `sct` and `sct_resistant`, `sct_dual` also is applied in a moving window fashion across the domain.
-The algorithm identifies several _centroid_ observations and around each of them an inner circle and an outer circle are defined.
-The procedure allows us to adapt the test locally and to optimize computational resources and calculation times.
+Similar to `sct` and `sct_resistant`, `sct_dual` employs a moving window approach across the domain. It identifies several central observations (centroids) and defines an inner and an outer circle around each. This approach allows for local adaptation of the test and optimization of computational resources and time.
 
-An outer circle must include at least `num_min_outer` observations and only the `num_max_outer` observations closer to the centroid are considered.
+The outer circle must encompass at least `num_min_outer` observations, considering only the closest `num_max_outer` observations to the centroid.
 
-Each observation can belong to only one of these two classes: "Yes-event: yes, the event happened", or "No-event: no, the event did not happen".
-The event thresholds are observation(e.g. location)-dependent and they are specified through `event_thresholds` and `condition`.
-`event_thresholds` can be any number, `condition` needs to be one of: Eq, Gt, Geq, Lt, Leq (equal to, grater than, greater or equal to, ...).
+Each observation falls into one of two categories: 'Yes-event: the event occurred' or 'No-event: the event did not occur.' Event thresholds vary by observation location (e.g., location-dependent) and are specified via `event_thresholds` and `condition`. `event_thresholds` can be any number, while `condition` must be one of the following: Eq, Gt, Geq, Lt, Leq (equal to, greater than, greater or equal to, etc.).
 
-Consider an outer circle around an arbitrary centroid, the event definition splits the observations into two sub-networks, the yes-network and the no-network. We assume that information is distributed in space through correlation functions, as in statistical interpolation with error correlation matrices. The correlation between a pair of points depends on their radial and vertical distances, which are then scaled with respect to two characteristic length scales. The one for the vertical distances is defined by the user `vertical_scale`, while the characteristic length scale in the horizontal is estimated as the average distance between the `kth_closest_obs_horizontal_scale` observations in the outer circle (the user can constrain the range of plausible values with `min_horizontal_scale` and `max_horizontal_scale`).
+Considering an **outer circle** around a centroid, the event definition divides observations into two sub-networks: yes-network and no-network. We assume spatial distribution of information via correlation functions, akin to statistical interpolation with error correlation matrices. The correlation between two points is based on their radial and vertical distances, scaled against two characteristic length scales. The vertical scale, `vertical_scale`, is user-defined, while the horizontal scale is estimated as the average distance between observations in the **outer circle**, defined by `kth_closest_obs_horizontal_scale`. Users can set the range with `min_horizontal_scale` and `max_horizontal_scale`.
 
-At each observation location, `sct_dual` first answers the question: given the buddy neighbors, is it more likely that the event will happen here or not? Then, the answer is compared with the actual occurrence of the event at that location and a decision is made.
+At each observation location, `sct_dual` first determines whether an event is more likely to occur based on neighboring observations. Then, it compares this prediction with the actual event occurrence.
 
-Consider an arbitrary observation location. The part that needs a guess on the event occurrence based on the buddies is obtained through the calculation of leave-one-out (or leave-that-observation-out) integral data influence (idiv, see Uboldi 2008). The two sub-networks are considered separately, such that two idiv values are obtained at the observation location. The idiv relative to the yes-network is the value idiv(Yes), which quantifies with an index between 0 and 1 the integral influence of the yes-network at that location (0=no influence at all; 1=very much influenced by the yes-network). The idiv relative to the no-network is idiv(No). The concept of integral influence is related to the sensitivity at the observation location with respect to variations that occur anywhere on the network. 
-The fact that an observation location is more affected by variations of the yes-network rather than the no-network leads us to think that in that location the event is more likely to happen, and viceversa when the no-network has a larger influence. 
+For an arbitrary observation location, the guess on the event occurrence is calculated using leave-one-out integral data influence (idiv, as per Uboldi 2008). The yes-network and no-network are analyzed separately, yielding two idiv values at each location. The concept of integral influence indicates sensitivity at the observation location to variations anywhere on the network.
 
-To quantify the distance between the two indices idiv(Yes) and idiv(No), we use the relative information content I(YwrtN) of Yes-event with respect to No-event (and vice-versa I(0wrt1)):
+To quantify the difference between idiv(Yes) and idiv(No), we use the relative information content **I(YwrtN)** = idiv(Yes) * log( idiv(Yes) / idiv(No)) and **I(NwrtY)** = idiv(No) * log( idiv(No) / idiv(Yes)), as per Tarantola's "Inverse problem theory" (2005). These indices help determine how much more likely a Yes-event or a No-event is at a given location.
 
-  I(YwrtN) = idiv(Yes) * log( idiv(Yes) / idiv(No))
+For example, an I(YwrtN) value of 0.1 indicates a 10% higher likelihood of a Yes-event than a No-event. Negative values of I(YwrtN) imply a higher likelihood of a No-event. When I(YwrtN) exceeds 1, a Yes-event occurrence is highly expected.
 
-and the related I(NwrtY):
+Figures [Figure I(YwrtN)](images/z1wrt0.png) and [Figure I(NwrtY)](images/z0wrt1.png) depict these functions. The shaded areas represent relative information content, while dashed lines are isolines for the differences I(YwrtN)-I(NwrtY), shown only where the content is positive. In  [Figure I(YwrtN)](images/z1wrt0.png), the likelihood of a Yes-event isn't simply proportional to idiv(Yes)-idiv(No); it depends on the specific value of idiv(Yes).
 
-  I(NwrtY) = idiv(No) * log( idiv(No) / idiv(Yes))
+The decision on an observation's quality is based on whether:
 
-(reference for relative informatio content: see e.g. page 12 of Tarantola's Book "Inverse problem theory" (2005).)
+    1) For a Yes-event observation, if buddies determine a No-event is test_thresholds% more likely, or
+    2) For a No-event observation, if buddies determine a Yes-event is test_thresholds% more likely.
 
-We use I(YwrtN) as the answer to the question: _How much more likely is a Yes-event than a No-event?_ 
+Among all candidate bad observations in an **inner circle**, only the one with the worst score is flagged as bad. If all **inner circle** observations are good, they are directly flagged as such. Observations in the **outer circle** are flagged as good if they all belong to the same class (either all 'Yes' or all 'No').
 
-I(NwrtY) answers the question: _How much more likely is a No-event than a Yes-event?_
-
-For example, when I(YwrtN) is equal to 0.1, we say that it is 10\% more likely a Yes-event to happen at that location than a No-event.
-Negative values of I(YwrtN) happens when idiv(No) is larger than idiv(Yes) and in this case there is no point in asking how much more likely it is a Yes-event compared to a No-event, since we assume a No-event is in fact more likely.
-In addition, when I(YwrtN) is large than 1, then the deviation between idiv(Yes) and idiv(No) is big enough to say that we expect the occurrence of a Yes-event. 
-
-The figures [Figure I(YwrtN)](images/z1wrt0.png) and [Figure I(NwrtY)](images/z0wrt1.png) show the two functions I(YwrtN) and I(NwrtY), respectively.
-The shaded colors indicate the value of the relative information content given a pair of values (idiv(Yes), idiv(No)), while the dashed lines are isolines for the differences I(YwrtN)-I(NwrtY) and they are shwon only for the part where the relative information content is positive.
-Consider [Figure I(YwrtN)](images/z1wrt0.png), the likelihood of occurrence of a Yes-event with respect to a No-event is not simply proportional to the difference idiv(Yes)-idiv(No), instead it depends on the specific idiv(Yes) value. For small idiv(Yes), smaller deviations idiv(Yes)-idiv(No) are more significant than when idiv(Yes) is closer to 1, as it an be seen from the divergence between the dashed lines and the color shaded areas.
-
-The decision on the quality of an observation is made as follows, an observation is flagged as a candidate bad if:
-
-* i) The observations is a Yes-event and ii) the buddies decide that at that location a No-event is at least `test_thresholds`\% more likely to happen than a Yes-event, i.e. I(NwrtY) is larger than a predetermined `test_thresholds`
-* i) The observations is a No-event and ii) the buddies decide that at that location a Yes-event is at least `test_thresholds`\% more likely to happen than a No-event, i.e. I(YwrtN) is larger than a predetermined `test_thresholds`
-
-Among all candidate bad observations in an inner circle, only the one with the worst score is flagged as bad. 
-If all observations within the inner circle are good ones, then those observations are directly flagged as good ones.
-All observations in the outer circle are also flagged as good ones when all of them belong to the same class (i.e. all "Yes", or all "No").
-
-The overall algorithm used to avoid unnecessary rejections is not repeated here, since it is similar to that of `sct_resistant`.
+The general algorithm implemented to minimize unwarranted rejections is not reiterated in this context, as it closely resembles the approach utilized in `sct_resistant`.
 
 Returned values are: the _p_-vector of the quality flags.
 
@@ -63,12 +39,11 @@ Returned values are: the _p_-vector of the quality flags.
 | 11 | isolated observation, it is the only observation inside the inner circle |
 | 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
 
-The situation is illustrated in the [Figure](images/test_dual_sct.png).
-We assume half of the domain is Yes-event (blue dots) and half No-event (red dots). Then, we place a number of "yes" observations in the "no" region and vice-versa (see the example below for the code).
-SCT dual flags the observations of one type that have been placed in the wrong part of the domain (crosses).
-There are some exceptions (white squares), which are observations that have not been flagged as bad.
-Along the border between the blue and the red regions is where the test is more likely to fail.
-The optimization of the `test_thresholds` may improve the performances there.
+The provided description depicts a scenario visualized in the referenced [Figure](images/test_dual_sct.png). In this scenario, it's assumed that half of the domain consists of 'Yes-event' occurrences, represented by blue dots, and the other half comprises 'No-event' occurrences, indicated by red dots. Additionally, a certain number of 'yes' observations are strategically placed in the 'no' region and vice versa. This setup is exemplified in the accompanying code.
+
+In this context, `sct_dual` is designed to identify and flag observations that are incorrectly placed within the domain, marked by crosses in the figure. However, there are exceptions, denoted by white squares, which represent observations that have not been flagged as erroneous.
+
+A notable point of interest is the border area between the blue and red regions, which is more prone to testing errors. Adjusting the `test_thresholds` parameter may enhance the accuracy and effectiveness of the test in these border areas, potentially reducing the likelihood of incorrect flagging. This optimization aims to improve the discernment of the algorithm in distinguishing between 'Yes-event' and 'No-event' observations, particularly in areas where they closely intersect or overlap.
  
 [Figure](images/sct_dual_If1wrtf2.png).
 
