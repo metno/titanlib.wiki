@@ -55,9 +55,14 @@ cmake .. -DCMAKE_INSTALL_PREFIX=your_directory_here
 
 Replace _your_directory_here_ with the desired installation path.
 
-Note: 3) and 4) can also be done in once using cmake with -B ./build from the titanlib repertory
 
-Example of options for cmake: cmake -DBUILD_R=OFF -DCMAKE_BUILD_TYPE=DEBUG -B ./build
+Example of usefull options for cmake 
+
+-B creates the build repertory so step 3 and 4 can be done in once): 
+-DCMAKE_BUILD_TYPE : choose for instance DEBUG or RELEASE (will change the compilations flags)
+```bash
+cmake -DBUILD_R=OFF -DCMAKE_BUILD_TYPE=DEBUG -B ./build
+```
 
 ### 5) Install the python bindings
 
