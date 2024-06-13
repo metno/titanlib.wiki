@@ -23,6 +23,7 @@ sudo apt-get update
 sudo apt-get install libboost-all-dev
 sudo apt-get install libgsl-dev libblas-dev
 sudo apt install swig cmake
+sudo apt-get install doxygen
 
 ```
 
@@ -53,6 +54,10 @@ cmake .. -DCMAKE_INSTALL_PREFIX=your_directory_here
 ```
 
 Replace _your_directory_here_ with the desired installation path.
+
+Note: 3) and 4) can also be done in once using cmake with -B ./build from the titanlib repertory
+
+Example of options for cmake: cmake -DBUILD_R=OFF -DCMAKE_BUILD_TYPE=DEBUG -B ./build
 
 ### 5) Install the python bindings
 
