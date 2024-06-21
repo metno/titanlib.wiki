@@ -57,7 +57,7 @@ Replace _your_directory_here_ with the desired installation path.
 
 
 
-Alternatively steps 3 and 4 can be done at the same time using option -B creates the build, and additional options can be given. The build type can be chosen using -DCMAKE_BUILD_TYPE: RELEASE and DEBUG are the possible build types. -DBUILD_R=OFF can be used if one don't use titanlib in R.
+Alternatively steps 3 and 4 can be done at the same time using option -B, and additional options can be given. The build type can be chosen using -DCMAKE_BUILD_TYPE: RELEASE and DEBUG are the possible build types. -DBUILD_R=OFF can be used if one don't use titanlib in R.
  
 ```bash
 cmake -DBUILD_R=OFF -DCMAKE_BUILD_TYPE=DEBUG -B ./build
