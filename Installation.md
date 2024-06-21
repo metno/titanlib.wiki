@@ -56,15 +56,15 @@ cmake .. -DCMAKE_INSTALL_PREFIX=your_directory_here
 Replace _your_directory_here_ with the desired installation path.
 
 
-Example of usefull options for cmake 
 
--B creates the build repertory (so step 3 and 4 can be done in once):
-
--DCMAKE_BUILD_TYPE : choose for instance DEBUG or RELEASE (will change the compilations flags)
-
+Alternatively steps 3 and 4 can be done at the same time using option -B creates the build, and additional options can be given. The build type can be chosen using -DCMAKE_BUILD_TYPE: RELEASE and DEBUG are the possible build types. -DBUILD_R=OFF can be used if one don't use titanlib in R.
+ 
 ```bash
 cmake -DBUILD_R=OFF -DCMAKE_BUILD_TYPE=DEBUG -B ./build
 ```
+
+
+
 
 ### 5) Install the python bindings
 
