@@ -13,11 +13,19 @@ print(titanlib.version())
 ```
 ## Full titanlib installation from source
 
+### Installation
+
+### 1) Download source code
+
+Either download the source code from the [latest release](https://github.com/metno/titanlib/releases), unzip
+the file and navigate into the extracted folder; or clone the repo from github.
+
 ### 1) Install dependencies
 - [Boost](https://www.boost.org/) >= 1.59
 - [GNU Scientific Library](https://www.gnu.org/software/gsl/)
 
-On Ubuntu Bionic, these can be installed like this:
+#### On Ubuntu Bionic
+ These can be installed like this:
 ```bash
 sudo apt-get update
 sudo apt-get install libboost-all-dev
@@ -27,10 +35,24 @@ sudo apt-get install doxygen
 
 ```
 
-### 2) Download source code
+#### In a conda environment
 
-Either download the source code from the [latest release](https://github.com/metno/titanlib/releases), unzip
-the file and navigate into the extracted folder; or clone the repo from github.
+The dependencies can alternatively be installed in a conda environment. To do so, use the deps.yml file contained in titanlib and type:
+
+```bash
+conda env create --file=deps.yml
+```
+
+This will create a conda environment named condatitanlib. Then activate this conda environment using:
+
+```bash
+conda activate condatitanlib
+```
+
+The command to quit this environment is:
+```bash
+conda deactivate
+```
 
 
 ### 3) Set up cmake installation
@@ -41,39 +63,70 @@ cd build
 cmake ..
 ```
 
-### 4) Install the C++ library
+#### Example of useful options for cmake :
+
+##### Install the library in a different directory
+
+If you don't have sudo rights or want to install the library in a different directory, you can add the following argument to the cmake command :
 
 ```bash
-sudo make install
-```
-This will install the library in `/usr/local/lib/libtitanlib.so`.
-If you don't have sudo rights or want to install the library in a different directory, you can use the following cmake command:
-
-```bash
-cmake .. -DCMAKE_INSTALL_PREFIX=your_directory_here
+-DCMAKE_INSTALL_PREFIX=your_directory_here
 ```
 
 Replace _your_directory_here_ with the desired installation path.
 
 
+##### Installation without R-binding:
 
-Alternatively steps 3 and 4 can be done at the same time using option -B, and additional options can be given. The build type can be chosen using -DCMAKE_BUILD_TYPE: RELEASE and DEBUG are the possible build types. -DBUILD_R=OFF can be used if one don't use titanlib in R.
- 
+Use the cmake command with:
 ```bash
-cmake -DBUILD_R=OFF -DCMAKE_BUILD_TYPE=DEBUG -B ./build
+-DBUILD_R=OFF
 ```
 
+
+##### Installation using debug/release compilation options:
+
+
+Debug or release compilations options are available. The option changes the compilations flags.
+Use the cmake command with:
+
+```bash
+-DCMAKE_BUILD_TYPE=RELEASE -B ./release
+```
+
+or
+
+```bash
+-DCMAKE_BUILD_TYPE=BEBUG -B ./debug
+
+```
+
+-B creates the build repertory (so step 3 and 4 can be done in once):
+
+Then continue the installation from the chosen build repertory.
+
+
+### 4) Install the C++ library
+
+```bash
+sudo make install
+```
+This will install the library in `/usr/local/lib/libtitanlib.so` or in your chosen repertory if -DCMAKE_INSTALL_PREFIX was used as cmake option.
 
 
 
 ### 5) Install the python bindings
 
+Installation is tested for instance with Python 3.10.4.
+
 ```bash
-make install-python-user
+make install-python-user -j 0
 ```
 
 This installs the python bindings in
 `~/local/lib/python3.6/site-packages/titanlib.py`. To install the python bindings system-wide, use `sudo make install-python` instead.
+
+It is possible to compile in parallel using the option -j N, where N is the number of workers or 0 to use all the cpus (see https://docs.python.org/3/library/compileall.html).
 
 ### 6) Install the R bindings
 
