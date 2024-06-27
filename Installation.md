@@ -120,13 +120,13 @@ This will install the library in `/usr/local/lib/libtitanlib.so` or in your chos
 Installation is tested for instance with Python 3.10.4.
 
 ```bash
-make install-python-user -j 0
+make install-python-user -j 8
 ```
 
 This installs the python bindings in
 `~/local/lib/python3.6/site-packages/titanlib.py`. To install the python bindings system-wide, use `sudo make install-python` instead.
 
-It is possible to compile in parallel using the option -j N, where N is the number of workers or 0 to use all the cpus (see https://docs.python.org/3/library/compileall.html).
+It is possible to compile in parallel using the option -j N, where N is the number of workers (see https://docs.python.org/3/library/compileall.html).
 
 ### 6) Install the R bindings
 
