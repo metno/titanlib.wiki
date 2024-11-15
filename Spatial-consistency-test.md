@@ -28,7 +28,7 @@ The background for the OI is computed by finding a suitable vertical profile of 
 | vertical_scale | float | m | Vertical decorrelation length |
 | pos | vec |  | Positive deviation allowed |
 | neg | vec |  | Negative deviation allowed |
-| eps2	| vec |  | Ratio of observation error variance to background variance |
+| eps2	| vec |  | Ratio of observation error variance to background variance (How much is the obersvation trusted 1: not trusted;  0.1 trusted a lot|
 | prob_gross_error | vec |  | Probability of gross error for each observation |
 | rep | vec |  | Coefficient of representativity |
 | obs_to_check | ivec |  | Observations that will be checked (since can pass in observations that will not be checked). 1=check the corresponding observation |
