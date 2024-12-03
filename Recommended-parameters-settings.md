@@ -18,7 +18,7 @@ Titanlib settings length scales should be representative of the average station 
 
 ## Manual Tuning of Parameters
 
-[Titantuner](https://github.com/metno/titantuner) presents a GUI for manually tuning parameters. Users can manipulate the parameters directly, and see how their changes affect which data points are flagged. The parameters can be manually adjusted until the sets of flagged and unflagged data are sensible. Illustrations showing how the tests can be combined and tuned are given in [titantuner wiki example section] (https://github.com/metno/titantuner/wiki/examples_temperature).
+[Titantuner](https://github.com/metno/titantuner) presents a GUI for manually tuning parameters. Users can manipulate the parameters directly, and see how their changes affect which data points are flagged. The parameters can be manually adjusted until the sets of flagged and unflagged data are sensible. Illustrations showing how the tests can be combined and tuned are given in [titantuner wiki example section](https://github.com/metno/titantuner/wiki/examples_temperature).
 
 ## Automatic tuning of parameters (Work in progress)
 
