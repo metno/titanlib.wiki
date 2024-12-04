@@ -18,5 +18,6 @@
   - Methods:
     - [[Lag reduction filter]]
   - [[Advice on Parameter Settings]]
+  - [[Check Titantuner for an interactive approach!|https://github.com/metno/titantuner]]
 * [[Developer notes]]
 * [[References]]
