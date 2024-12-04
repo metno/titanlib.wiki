@@ -10,7 +10,7 @@ Quality control may also be conducted differently depending on the amount of dat
 
 ## Examples of Parameters
 
-In [titanlib-settings discussion](https://github.com/metno/titanlib/discussions/categories/titanlib-settings) users can share the settings they are using. Settings used operationally at MET Norway for [seNorge](https://github.com/metno/titanlib/discussions/36) and [MET Nordic analysis](https://github.com/metno/titanlib/discussions/35) are available for both temperature and precipitation. 
+In [Titanlib settings discussion](https://github.com/metno/titanlib/discussions/categories/titanlib-settings) users can share the settings they are using. Settings used operationally at MET Norway for [seNorge](https://github.com/metno/titanlib/discussions/36) and [MET Nordic analysis](https://github.com/metno/titanlib/discussions/35) are available for both temperature and precipitation. 
 
 ## Influence of the Density of the Network
 
@@ -20,7 +20,7 @@ Titanlib settings length scales should be representative of the average station 
 
 [Titantuner](https://github.com/metno/titantuner) presents a GUI for manually tuning parameters. Users can manipulate the parameters directly, and see how their changes affect which data points are flagged. The parameters can be manually adjusted until the sets of flagged and unflagged data are sensible. Illustrations showing how the tests can be combined and tuned are given in [titantuner wiki example section](https://github.com/metno/titantuner/wiki/examples_temperature).
 
-## Automatic tuning of parameters (Work in progress)
+## Automatic Tuning of parameters (Work in progress)
 
 If you don't have the required expertise to determine the ideal values yourself, the next best thing is to automatically tune them using [titantuner autotune](https://github.com/metno/titantuner/blob/master/titantuner/autotune.py). 
 
