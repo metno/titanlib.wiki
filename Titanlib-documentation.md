@@ -18,7 +18,7 @@ points = Points(lats, lons, elevs)
 flags = isolation_check(points, observations, radius)
 ```
 
-where `lats`, `lons`, `elevs` are vectors that represent the stations coordinates, `observations` a vector of observations, `radius` is a parameter required by the test, and `flags` is the output flags (vector) of the test.
+where `lats`, `lons`, `elevs` are vectors that represent the stations coordinates, `observations` a vector of observations, `radius` is a parameter required by the test (vector of the same size as observations), and `flags` is the output flags (vector) of the test.
 
 ### Station metadata
 
@@ -57,8 +57,9 @@ The final flags can be retrieved from the dataset object at the end.
 
 Here is an example:
 ```
-dataset = titanlib.Dataset(lats, lons, elevs, values)
+points = Points(lats, lons, elevs)
+dataset = titanlib.Dataset(points, observations)
 dataset.range_check(min, max)
-dataset.isolation_check(radius)
-print(dataset.flags)
+dataset.isolation_check(nb_neigh, radius)
+print(dataset.get_flags)
 ```
