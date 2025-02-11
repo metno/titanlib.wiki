@@ -103,10 +103,10 @@ or
 
 ```
 
--B creates the build repertory (so step 3 and 4 can be done in once):
+-B creates the build repertory (if using this command mkdir command is not needed):
 
 Then continue the installation from the chosen build repertory.
-For instance if you chose ./release as build repertory:
+For instance with ./release as build repertory:
 
 ```bash
 cd ./release
