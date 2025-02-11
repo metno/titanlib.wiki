@@ -67,7 +67,6 @@ obs_to_check = rep(1, N)
 background_values = rep(0, N)
 background_uncertainties = rep(1, N)
 background_elab_type = "MedianOuterCircle"
-N = length(lats)
 num_min_outer = 3
 num_max_outer = 10
 inner_radius = 20000
@@ -92,4 +91,56 @@ res<-fgt( points, temp_obs, obs_to_check, background_values, background_uncertai
 res[[1]]
 # z-score (only when flag==1)
 res[[2]]
+```
+
+## Example (python-code)
+
+```python
+lats = np.array([64.4, 64.5, 64.6])
+lons = np.array([10.1, 10.1, 10.1])
+temp_obs = np.array([8.5, 9, 10])
+points = titanlib.Points(lats, lons, [200.5, 200, 220])
+N = len(lats)
+obs_to_check = np.ones(N)
+background_values = np.zeros(N)
+background_uncertainties = np.ones(N)
+background_elab_type = titanlib.MedianOuterCircle
+num_min_outer = 3
+num_max_outer = 10
+inner_radius = 20000
+outer_radius = 50000
+num_iterations = 10
+num_min_prof = 0
+min_elev_diff = 100
+min_horizontal_scale = 250
+max_horizontal_scale = 100000
+kth_closest_obs_horizontal_scale = 2
+tpos = np.ones(N) * 5
+tneg = np.ones(N) * 5
+values_mina = temp_obs - 20
+values_maxa = temp_obs + 20
+values_minv = temp_obs - 1
+values_maxv = temp_obs + 1
+debug = True
+basic = True
+res = titanlib.fgt( points, temp, obs_to_check,
+    background_values, 
+    background_uncertainties, 
+    background_elab_type, 
+    num_min_outer, 
+    num_max_outer, 
+    inner_radius, 
+    outer_radius, 
+    num_iterations, 
+    num_min_prof, 
+    min_elev_diff, 
+    values_mina, 
+    values_maxa, 
+    values_minv, 
+    values_maxv, 
+    tpos, 
+    tneg, 
+    debug, 
+    basic   
+)
 ```
