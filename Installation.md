@@ -106,6 +106,11 @@ or
 -B creates the build repertory (so step 3 and 4 can be done in once):
 
 Then continue the installation from the chosen build repertory.
+For instance if you chose ./release as build repertory:
+
+```bash
+cd ./release
+```
 
 
 ### 4) Install the C++ library
