@@ -2,8 +2,16 @@
 
 The easiest is to install the latest release of the package using pip, which comes with precompiled binaries so no non-python dependencies are required:
 
+For python version <=3.11 (release version of titanlib)
 ```bash
 pip install titanlib
+pip install numpy==1.26.3
+```
+
+For python version 3.12, 3.11 or 3.10 (pre-release version of titanlib)
+```bash
+pip install titanlib==0.3.4.dev3
+pip install numpy==1.26.3
 ```
 
 
