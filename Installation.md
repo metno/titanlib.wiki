@@ -4,7 +4,6 @@ The easiest is to install the latest release of the package using pip, which com
 
 ```bash
 pip install titanlib
-pip install numpy==1.26.4
 ```
 
 
