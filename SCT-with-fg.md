@@ -1,5 +1,8 @@
+
 Validates observations based on spatial properties and first-guess values.
 Specifically, we apply a spatial consistency test (SCT) of a set of observations with a first guess for the observed values.
+
+[Pseudo-Algorithm](#pseudo-algorithm)<br>
 
 # Pseudo-Algorithm
 
