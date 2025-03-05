@@ -1,30 +1,59 @@
 Validates observations based on spatial properties and first-guess values.
 Specifically, we apply a spatial consistency test (SCT) of a set of observations with a first guess for the observed values.
 
-# Pseudo-algorithm
+# Pseudo-Algorithm
 
-* Flag observations without elevation
-* Screen observations to check before SCT iteration
-  * If observation is close to first guess then use the no further checks on it
+## Definitions
+
+* Good Observation: An observation that accurately represents the actual atmospheric state, with reasonable accuracy and precision compared to its nearest neighbors.
+* Suspect or Bad Observation: An observation that does not accurately represent the atmospheric state or has significantly different accuracy or precision than its neighbors.
+* Centroid Observation: The center point of two concentric circles—the outer circle and inner circle—with radii outer_circle and inner_circle, respectively.
+* Outer Circle: The area used to select observations for assessing the quality of one or more observations simultaneously. It may include observations that help evaluate others but are not themselves assessed for quality.
+* Inner Circle: The area that allows multiple observations to be flagged at the same time. Checking more observations simultaneously speeds up the quality control process but increases the risk of misclassifying good observations as suspect.
+
+## Main Steps
+
 * **SCT iteration**
-  * Update thresholds at each iteration, such that it becomes more difficult to flag suspect observation
-  * **Detection Loop** Identify suspect observations
-    * Loop over all observations
-      * Can the current observation be a "centroid" observation for the outer circle? (i.e. the center of a circular region with radius _outer_radius_ where SCT is applied)
-      * If so, Get all neighbours that are close enough (_outer_radius_) and not flagged in previous SCT iterations
-      * Break out if observation is isolated (note that we don't flag it)
-      * For all selected observations, estimate analysis and Leave-one-out analysis and use these values to estimate the observation error variance within the outer circle
-      * For all selected observations within the inner circle (i.e. a circular region with radius _inner_radius_) compute the SCT-score
-      * Flag as suspect the observations having the SCT score greater than the specified thresholds
-  * _End Detection Loop_
-  * **Cluster Preservation Loop**
-  * End Cluster Preservation Loop
-  * **Stray Data Redemption Loop**
-  * End Stray Data Redemption Loop
-  * **Flag Assignment Step**
-  * End Flag Assignment Step
-  * IF no suspect observation found THEN break out the SCT iteration
-* End SCT iteration
+  * Gradually tighten thresholds with each iteration, making it harder to flag observations as suspect.
+  * **Detection Loop**: Identify suspect observations.
+  * **Cluster Preservation Loop**: Save data that blends well with neighbors.
+  * **Stray Data Redemption Loop**: Bringing back good observations that got caught in the wrong crowd.
+  * **Flag Assignment Step**: Assign a final flag to each observation based on detection, cluster preservation, and redemption results.
+  * **Exit Condition**: Terminate the SCT iteration if no suspect observations are found or the maximum number of iterations is reached.
+
+The final flag is assigned by the Stray Data Redemption Loop, which relies on the flags from the previous two loops. Subsequent SCT iterations do not change the suspect flags from earlier iterations, but they may flag previously good observations as suspect.
+
+### Detection Loop
+
+* Loop over all observations:
+    * Check if the current observation qualifies as a centroid observation.
+    * If yes, gather all neighbors within the outer circle that were not flagged as suspect in previous SCT iterations.
+    * If the observation is isolated, exit without flagging it.
+    * For all selected observations, perform analysis and leave-one-out analysis.
+    * Estimate observation error variance within the outer circle.
+    * Compute the SCT score for all selected observations within the inner circle based on analysis, leave-one-out analysis, and observation error variance.
+    * Flag as suspect any observations (in the inner circle) with an SCT score exceeding the specified threshold.
+
+### Cluster Preservation Loop
+
+* Loop over all observations flagged by the Detection Loop:
+    * Treat each flagged observation as a centroid observation.
+    * Retrieve all neighbors close to the centroid (same neighbors as in the Detection Loop).
+    * For each selected observation, perform both analysis and leave-one-out analysis. These are based on an iterative Optimal Interpolation (OI) scheme with four iterations. In the first iteration, the background is the first-guess values. For subsequent iterations, the background is the leave-one-out analysis. The final analysis and leave-one-out analysis should be closer to observed values, especially when clusters of observations reconstruct similar atmospheric patterns.
+    * Estimate the observation error variance within the outer circle.
+    * Compute the SCT score for the centroid observation based on the analysis, leave-one-out analysis, and observation error variance.
+    * Flag the centroid observation as suspect if the SCT score exceeds the threshold.
+
+### Stray Data Redemption Loop
+
+* Loop over all observations flagged by the Cluster Preservation Loop:
+    * Treat each flagged observation as a centroid observation.
+    * Retrieve all neighbors close to the centroid and consider only non-flagged neighbours
+    * Break out if observation isolated and flag it as suspect
+    * For all selected observations, perform analysis and leave-one-out analysis.
+    * Estimate observation error variance within the outer circle.
+    * Compute the SCT score for the centroid observation based on the analysis, leave-one-out analysis, and observation error variance.
+    * Flag the centroid observation as suspect if the SCT score exceeds the threshold.
 
 # Function Signature
 
