@@ -27,7 +27,7 @@ Lussana, C., Uboldi, F., and Salvati, M.R. (2010), A spatial consistency test fo
 ---------------
 # Pseudo-Algorithm
 
-## Main Steps
+## SCT iteration: Main Loop
 
 * **SCT iteration**
   * Gradually tighten thresholds with each iteration, making it harder to flag observations as suspect.
