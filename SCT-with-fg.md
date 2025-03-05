@@ -14,12 +14,12 @@ Lussana, C., Uboldi, F., and Salvati, M.R. (2010), A spatial consistency test fo
 
 ## Definitions
 
-* Good Observation: An observation that accurately represents the actual atmospheric state, with reasonable accuracy and precision compared to its nearest neighbors.
-* Suspect or Bad Observation: An observation that does not accurately represent the atmospheric state or has significantly different accuracy or precision than its neighbors.
-* Centroid Observation: The center point of two concentric circles—the outer circle and inner circle—with radii outer_circle and inner_circle, respectively.
-* Outer Circle: The area used to select observations for assessing the quality of one or more observations simultaneously. It may include observations that help evaluate others but are not themselves assessed for quality.
-* Inner Circle: The area that allows multiple observations to be flagged at the same time. Checking more observations simultaneously speeds up the quality control process but increases the risk of misclassifying good observations as suspect.
-* SCT-score: it is interpreted as the likelihood 
+* **Good Observation**: An observation that accurately represents the actual atmospheric state, with reasonable accuracy and precision compared to its nearest neighbors.
+* **Suspect** or Bad Observation: An observation that does not accurately represent the atmospheric state or has significantly different accuracy or precision than its neighbors.
+* **Centroid** Observation: The center point of two concentric circles—the outer circle and inner circle—with radii outer_circle and inner_circle, respectively.
+* **Outer Circle**: The area used to select observations for assessing the quality of one or more observations simultaneously. It may include observations that help evaluate others but are not themselves assessed for quality.
+* **Inner Circle**: The area that allows multiple observations to be flagged at the same time. Checking more observations simultaneously speeds up the quality control process but increases the risk of misclassifying good observations as suspect.
+* **SCT-score**: Represents the "likelihood" that an observation is suspect. A higher SCT-score increases the chance of an observation being flagged as suspect, depending on the user-defined threshold.
 
 ## Main Steps
 
