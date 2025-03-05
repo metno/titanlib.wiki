@@ -1,13 +1,34 @@
 Validates observations based on spatial properties and first-guess values.
+Specifically, we apply a spatial consistency test (SCT) of a set of observations with a first guess for the observed values.
 
-Spatial consistency test (SCT) of a set of observations with a first guess for the observed values.
+# Pseudo-algorithm
 
+* Flag observations without elevation
+* Screen observations to check before SCT iteration
+  * If observation is close to first guess then use the no further checks on it
+* **SCT iteration**
+  * Update thresholds at each iteration, such that it becomes more difficult to flag suspect observation
+  * **Detection Loop** Identify suspect observations
+    * Loop over all observations
+      * Can the current observation be a "centroid" observation for the outer circle? (i.e. the center of a circular region with radius _outer_radius_ where SCT is applied)
+      * If so, Get all neighbours that are close enough (_outer_radius_) and not flagged in previous SCT iterations
+      * Break out if observation is isolated (note that we don't flag it)
+      * For all selected observations, estimate analysis and Leave-one-out analysis and use these values to estimate the observation error variance within the outer circle
+      * For all selected observations within the inner circle (i.e. a circular region with radius _inner_radius_) compute the SCT-score
+      * Flag as suspect the observations having the SCT score greater than the specified thresholds
+  * _End Detection Loop_
+  * **Cluster Preservation Loop**
+  * End Cluster Preservation Loop
+  * **Stray Data Redemption Loop**
+  * End Stray Data Redemption Loop
+  * **Flag Assignment Step**
+  * End Flag Assignment Step
+  * IF no suspect observation found THEN break out the SCT iteration
+* End SCT iteration
 
 # Function Signature
 
 ```R
-//-----------------------------------------------------------------------------
-// start SCT with first guess //
 ivec titanlib::sct_with_fg(const Points& points,
         const vec& values,
         const vec& background_values,
@@ -57,3 +78,12 @@ Returns:
 * Flags indicating suspect observations (1 = suspect, 0 = good)
 * sct_scores SCT (Gross error) score per observation (higher values indicate a greater likelihood of measurement or large representativeness error)
 
+# Diagnostic file
+
+Header:
+
+```
+it;loop;curr;i;index;lon;lat;z;yo;yb;ya;yav;dh;sig2;flags_d;scores_d;flags_c;scores_c;saved_c;flags_r;scores_r;saved_r;flags;sct_scores;
+```
+
+Description:
