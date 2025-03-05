@@ -1,3 +1,5 @@
+# Introduction
+
 We validate observations based on spatial properties and first-guess values by applying a Spatial Consistency Test (SCT). The SCT compares observed values to expected values derived from neighboring observations. If the observed values deviate significantly from the expected ones, the observation is flagged as suspect. The significance of these deviations is determined by how many times the difference exceeds the estimated observation error variance. This process is similar to a hypothesis test, where we evaluate whether an observation is good or suspect. The SCT score summarizes this comparison, and if the score exceeds a specified threshold, the observation is considered suspect or bad (terms used interchangeably).
 
 All spatial analysis calculations are based on Optimal Interpolation (OI), as described in:
@@ -10,7 +12,6 @@ Lussana, C., Uboldi, F., and Salvati, M.R. (2010), A spatial consistency test fo
 [Diagnostic File](#diagnostic-file)<br>
 
 ---------------
-# Pseudo-Algorithm
 
 ## Definitions
 
@@ -20,6 +21,11 @@ Lussana, C., Uboldi, F., and Salvati, M.R. (2010), A spatial consistency test fo
 * **Outer Circle**: The area used to select observations for assessing the quality of one or more observations simultaneously. It may include observations that help evaluate others but are not themselves assessed for quality.
 * **Inner Circle**: The area that allows multiple observations to be flagged at the same time. Checking more observations simultaneously speeds up the quality control process but increases the risk of misclassifying good observations as suspect.
 * **SCT-score**: Represents the "likelihood" that an observation is suspect. A higher SCT-score increases the chance of an observation being flagged as suspect, depending on the user-defined threshold.
+
+[Introduction](#introduction)<br>
+
+---------------
+# Pseudo-Algorithm
 
 ## Main Steps
 
@@ -64,6 +70,8 @@ The final flag is assigned by the Stray Data Redemption Loop, which relies on th
     * Estimate observation error variance within the outer circle.
     * Compute the SCT score for the centroid observation based on the analysis, leave-one-out analysis, and observation error variance.
     * Flag the centroid observation as suspect if the SCT score exceeds the threshold.
+
+[Introduction](#introduction)<br>
 
 ---------------
 # Function Signature
@@ -118,6 +126,8 @@ Returns:
 * Flags indicating suspect observations (1 = suspect, 0 = good)
 * sct_scores SCT (Gross error) score per observation (higher values indicate a greater likelihood of measurement or large representativeness error)
 
+[Introduction](#introduction)<br>
+
 ---------------
 # Diagnostic file
 
@@ -152,3 +162,5 @@ Description:
 * saved_r: Indicates whether the Stray Data Redemption Loop saved this observation.
 * flags: Final assigned flag.
 * sct_scores: SCT score, either from the latest SCT iteration or from when the observation was flagged as suspect.
+
+[Introduction](#introduction)<br>
