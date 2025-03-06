@@ -1,8 +1,8 @@
 # Introduction
 
-We validate observations based on spatial properties and first-guess values by applying a Spatial Consistency Test (SCT). The SCT compares observed values to expected values derived from neighboring observations and first-guess values. If the observed values deviate significantly from the expected ones, the observation is flagged as suspect. The significance of these deviations is determined by how many times the difference exceeds the estimated observation error variance. This process is similar to a hypothesis test, where we evaluate whether an observation is good or suspect. The SCT score summarizes this comparison, and if the score exceeds a specified threshold, the observation is considered suspect or bad (terms used interchangeably).
+We validate observations by defining an "event" that categorizes observed values into two groups: "yes" observations, where the event has occurred, and "no" observations, where it has not. Validation is performed using a Spatial Consistency Test (SCT dual) specifically adapted for binary variables, incorporating spatial properties and first-guess values. SCT dual compares observed event occurrences to expected event occurrences derived from neighboring observations and first-guess values. If an observed event occurrence is significantly unlikely based on nearby observations, it is flagged as suspect. The expected event occurrence at a given location is determined by dividing nearby observations into two subsets—one containing all "yes" observations and the other containing all "no" observations. Each subset is then processed through statistical interpolation routines to generate indicators assessing the likelihood of a "yes" or "no" event at that location. By comparing these two indicators, called IDIv, we determine the expected event occurrence. If the observed occurrence differs significantly from the expected one, the observation may be classified as suspect or bad (terms used interchangeably).
 
-All spatial analysis calculations are based on Optimal Interpolation (OI), as described in:
+All spatial analysis calculations are based on Optimal Interpolation (OI), and SCT dual is based on the SCT described in:
 
 Lussana, C., Uboldi, F., and Salvati, M.R. (2010), A spatial consistency test for surface observations from mesoscale meteorological networks, Q.J.R. Meteorol. Soc., 136: 1075-1088. https://doi.org/10.1002/qj.622
 
@@ -15,14 +15,14 @@ Lussana, C., Uboldi, F., and Salvati, M.R. (2010), A spatial consistency test fo
 
 ## Definitions
 
-* **Good Observation**: An observation that accurately represents the actual atmospheric state, with reasonable accuracy and precision compared to its nearest neighbors.
-* **Suspect** or Bad Observation: An observation that does not accurately represent the atmospheric state or has significantly different accuracy or precision than its neighbors.
+* **Good Observation**: An observation where the event occurrence aligns with the predicted value based on its nearest neighbors.
+* **Suspect** or Bad Observation: An observation where the event occurrence significantly deviates from the predicted value based on its nearest neighbors.
 * **Centroid** Observation: The center point of two concentric circles—the outer circle and inner circle—with radii outer_circle and inner_circle, respectively.
 * **Outer Circle**: The area used to select observations for assessing the quality of one or more observations simultaneously. It may include observations that help evaluate others but are not themselves assessed for quality.
 * **Inner Circle**: The area that allows multiple observations to be flagged at the same time. Checking more observations simultaneously speeds up the quality control process but increases the risk of misclassifying good observations as suspect.
-* **IDIv(yes)***
-* **IDIv(no)***
-* **SCT-score**: Represents the "likelihood" that an observation is suspect. A higher SCT-score increases the chance of an observation being flagged as suspect, depending on the user-defined threshold.
+* **IDIv** (leave-one-out Integral Data Influence): measures the sensitivity of an analysis at a location to variations in observed values at nearby locations. In practice, it is the OI leave-one-out analysis, where all observations are set to 1 (indicating "observation available here") and the background is set to 0 (indicating "no observation information available here"). The analysis follows normal correlation functions, with eps2 as a user-specified parameter governing the exact fit of the observations: smaller values force IDIv to be 1 at observation locations, while eps2 = 1 gives less weight to that observation in the OI analysis. In SCT dual, observations and analyses are transformed into "yes" and "no" tags indicating event occurrence. When observation and background tags differ, eps2 is set to 1, overriding user settings.
+* **IDIv(yes)***: IDIv calculated for all observations in a region, considering only those tagged as "yes".
+* **IDIv(no)***: IDIv calculated for all observations in a region, considering only those tagged as "no".
 
 [Introduction](#introduction)<br>
 
