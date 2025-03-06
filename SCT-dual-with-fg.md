@@ -134,21 +134,18 @@ Description:
 * lon: Longitude.
 * lat: Latitude.
 * z: Elevation (m a.m.s.l.).
-* yo: Observed value.
-* yb: Background value.
-* ya: Analysis.
-* yav: Leave-one-out analysis.
+* vyes: Observed event occurrence at the observation location (1 = yes, 0 = no).
+* byes: First-guess estimate of event occurrence at the observation location (1 = yes, 0 = no).
 * dh: Horizontal decorrelation length for the Gaussian correlation function used in OI (m).
-* sig2: Observation error variance within the outer circle.
 * flags_d: Flag assigned by the Detection Loop.
-* scores_d: SCT score from the Detection Loop.
-* flags_c: Flag assigned by the Cluster Preservation Loop.
-* scores_c: SCT score from the Cluster Preservation Loop.
-* saved_c: Indicates whether the Cluster Preservation Loop saved this observation.
+* cvidi_yes_d: IDIv(yes) from the Detection Loop.
+* cvidi_no_d: IDIv(no) from the Detection Loop.
 * flags_r: Flag assigned by the Stray Data Redemption Loop.
-* scores_r: SCT score from the Stray Data Redemption Loop.
+* cvidi_yes_r: IDIv(yes) from the Stray Data Redemption Loop.
+* cvidi_no_r: IDIv(no) from the Stray Data Redemption Loop.
 * saved_r: Indicates whether the Stray Data Redemption Loop saved this observation.
 * flags: Final assigned flag.
-* sct_scores: SCT score, either from the latest SCT iteration or from when the observation was flagged as suspect.
+* sct_cvidi_yes: IDIv(yes), either from the latest SCT iteration or from when the observation was flagged as suspect.
+* sct_cvidi_no: IDIv(no), either from the latest SCT iteration or from when the observation was flagged as suspect.
 
 [Introduction](#introduction)<br>
