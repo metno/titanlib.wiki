@@ -26,7 +26,7 @@ print(titanlib.version())
 
 ### 1) Download source code
 
-Either download the source code from the [latest release](https://github.com/metno/titanlib/releases), unzip
+Either download the source code from the [latest release](https://github.com/metno/titanlib/releases) or the [newest development version](https://github.com/metno/titanlib/releases/tag/v0.3.4.dev3), unzip
 the file and navigate into the extracted folder; or clone the repo from github.
 
 ### 1) Install dependencies
