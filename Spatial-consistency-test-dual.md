@@ -31,13 +31,23 @@ The general algorithm implemented to minimize unwarranted rejections is not reit
 
 Returned values are: the _p_-vector of the quality flags.
 
+Default:
+
 | flag | description |
 |------|-------------|
 | -999 | missing flag (observation not checked) |
-| 0  | good observation |
+| 0  | good observation / isolated observation |
 | 1  | bad observation |
-| 11 | isolated observation, it is the only observation inside the inner circle |
-| 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
+
+If setting the variable `accept_not_tested flag` to false directly in the code, the flags are more informative:
+
+| flag | description |
+|------|-------------|
+| -999 | missing flag (observation not checked) |
+| 0  | good observation / isolated observation |
+| 1  | bad observation |
+| (11) | only available if changing accept_not_tested flag to false directly in the code, isolated observation, it is the only observation inside the inner circle |
+| (12) | only available if changing accept_not_tested flag to false directly in the code, isolated observation, less than `num_min_outer` observations inside outer circle |
 
 The provided description depicts a scenario visualized in the referenced [Figure](images/test_dual_sct.png). In this scenario, it's assumed that half of the domain consists of 'Yes-event' occurrences, represented by blue dots, and the other half comprises 'No-event' occurrences, indicated by red dots. Additionally, a certain number of 'yes' observations are strategically placed in the 'no' region and vice versa. This setup is exemplified in the accompanying code.
 
