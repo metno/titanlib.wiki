@@ -24,9 +24,55 @@ C++ type  | Python types |
 `vec2` | 2D `np.array`, list of lists, tuple of tuples |
 `ivec` | 1D `np.array`, list, tuple |
 
-**For best performance, use numpy arrays** since these already store their data sequentially in C. Using tuples or lists incurr a significant conversion penalty for large datasets.
+**For best performance, use numpy arrays** since these already store their data sequentially in C. Using tuples or lists incur a significant conversion penalty for large datasets.
 
 All python vectors are automatically converted to C++ floats when passed to C++ functions that expect floats. Python vectors are automatically converted to C++ ints when passed to C++ functions that expect ints. This means you can pass numpy arrays of any numeric dtype, such as float32, float64, int32. However, arrays with dtypes of float32 and int32 are ideal, since then no conversion from (for example) float64 is made.
+
+### Optional input data
+
+titanlib's Python bindings use positional arguments only — keyword arguments (e.g., debug=True, obs_to_check=obs_to_check) are not supported and will cause an error.
+
+To use an optional argument, you must also pass all preceding optional arguments explicitly with their default values.
+
+For instance :
+```python
+# With obs_to_check — append it after the required arguments
+flags = titanlib.buddy_check(points, values, radius, num_min,
+            threshold, max_elev_diff, elev_gradient, min_std,
+            num_iterations, obs_to_check)
+```
+```python
+# With accept_isolated=False — append it after basic
+accept_isolated=False
+flags, scores = titanlib.sct_resistant(points, values, obs_to_check,
+            background_values, background_elab_type,
+            num_min_outer, num_max_outer, inner_radius, outer_radius,
+            num_iterations, num_min_prof, min_elev_diff,
+            min_horizontal_scale, max_horizontal_scale,
+            kth_closest_obs_horizontal_scale, vertical_scale,
+            value_mina, value_maxa, value_minv, value_maxv,
+            eps2, tpos, tneg, debug, basic, accept_isolated)
+```
+
+### Chaining tests:
+
+The indices parameter in the Dataset method controls which flags in the Dataset get updated, when going through the Dataset's internal flag management. This is useful when chaining multiple QC checks on the same Dataset, but not all the stations should go through the same tests. The indices parameter is not used in the free functions (e.g., titanlib.sct_resistant, titanlib.sct_dual), which return flags directly without any internal state.
+
+```python
+dataset.sct_resistant(obs_to_check, background_values, background_elab_type,
+    num_min_outer, num_max_outer, inner_radius, outer_radius,
+    num_iterations, num_min_prof, min_elev_diff,
+    min_horizontal_scale, max_horizontal_scale,
+    kth_closest_obs_horizontal_scale, vertical_scale,
+    value_mina, value_maxa, value_minv, value_maxv,
+    eps2, tpos, tneg, debug, basic,
+    [0, 5, 10, 12],   # indices: only update flags for these observations, for instance test for station you trust less
+    True            # accept_isolated (default is True), isolated observations can be used in the next tests
+)
+```
+
+For sct_resistant and sct_dual, when chaining QC tests using Dataset methods, if using accept_isolated = False, the observations that get 11 or 12 as flag will be excluded from the next tests (treated as bad observations). If using accept_isolated = True, the observation can be tested with the next tests (example chained tests with different radius).
+
 
 ## Output data types
 When arrays are returned from the C++ function back to python, they are converted to numpy arrays either of dtype float32 or int32 depending on the output type on the C++ side.
