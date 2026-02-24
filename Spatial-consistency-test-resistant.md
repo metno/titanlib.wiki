@@ -17,11 +17,17 @@ The output includes a quality flag _p_-vector for each observation and diagnosti
 | flag | description |
 |------|-------------|
 | -999 | missing flag (observation not checked) |
+| 0  | good observation/isolated |
+| 1  | bad observation |
+
+If setting the last input argument `accept_isolated` to false, the flags are more informative:
+| flag | description |
+|------|-------------|
+| -999 | missing flag (observation not checked) |
 | 0  | good observation |
 | 1  | bad observation |
 | 11 | isolated observation, it is the only observation inside the inner circle |
 | 12 | isolated observation, less than `num_min_outer` observations inside outer circle |
-
 
 **Defining the Range of Valid and Admissible Values**
 
