@@ -39,7 +39,7 @@ Default:
 | 0  | good observation / isolated observation |
 | 1  | bad observation |
 
-If setting the variable `accept_not_tested` flag to false directly in the code, the flags are more informative:
+If setting the last input argument `accept_isolated` to false, the flags are more informative:
 
 | flag | description |
 |------|-------------|
