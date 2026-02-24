@@ -54,9 +54,16 @@ flags, scores = titanlib.sct_resistant(points, values, obs_to_check,
             eps2, tpos, tneg, debug, basic, accept_isolated)
 ```
 
-### Chaining tests:
+### Role of indices input in Dataset methods when chaining tests
 
-The indices parameter in the Dataset method controls which flags in the Dataset get updated, when going through the Dataset's internal flag management. This is useful when chaining multiple QC checks on the same Dataset, but not all the stations should go through the same tests. The indices parameter is not used in the free functions (e.g., titanlib.sct_resistant, titanlib.sct_dual), which return flags directly without any internal state.
+The indices parameter in the Dataset method controls which flags in the Dataset get updated, when going through the Dataset's internal flag management. This is useful when chaining multiple QC checks on the same Dataset, but not all the stations should go through the same tests. Even if indices are given to the Dataset class, the QC test still runs on all unflagged stations (so neighbors are available), but only the flags for stations specified in indices are written back — and once a station has a non-zero flag, it is permanently excluded from all subsequent tests.
+
+The indices parameter in the Dataset method controls which stations' flags get updated after a QC test. This is useful when chaining multiple QC checks on the same Dataset, but not all stations should go through the same tests. Even when indices is specified, the QC test still runs on all unflagged stations — so that neighbors are available for spatial checks — but only the flags for stations in indices are written back. Once a station has a non-zero flag, it is permanently excluded from all subsequent tests run on that Dataset.
+
+For sct_resistant and sct_dual, when chaining QC tests using Dataset methods, if using accept_isolated = False, the observations that get 11 or 12 as flag will be excluded from the next tests (treated as bad observations). If using accept_isolated = True, the observation can be tested with the next tests (example chained tests with different radius).
+
+The indices parameter is not used in the free functions (e.g., titanlib.sct_resistant, titanlib.sct_dual), which return flags directly without any internal state.
+
 
 ```python
 dataset.sct_resistant(obs_to_check, background_values, background_elab_type,
@@ -71,7 +78,7 @@ dataset.sct_resistant(obs_to_check, background_values, background_elab_type,
 )
 ```
 
-For sct_resistant and sct_dual, when chaining QC tests using Dataset methods, if using accept_isolated = False, the observations that get 11 or 12 as flag will be excluded from the next tests (treated as bad observations). If using accept_isolated = True, the observation can be tested with the next tests (example chained tests with different radius).
+
 
 
 ## Output data types
