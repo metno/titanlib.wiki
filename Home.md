@@ -4,7 +4,7 @@ This wiki page documents the many tests of titanlib and shows examples in python
 
 Date  | News |
 :-----|:------ |
-February 24, 2026 | Wiki updated, Version 0.3.4.dev4 Unreleased
+February 24, 2026 | Wiki updated, Version 0.3.4.dev4 Pre-released
 February 25, 2025 | Version 0.3.4.dev3 Pre-release
 Dec 4, 2024 | Wiki updated
 Nov 17, 2022 | Version 0.3.3 Released
